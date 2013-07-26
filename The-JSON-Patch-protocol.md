@@ -38,10 +38,11 @@ POST /email-program HTTP/1.1
 Host: www.mysampleapp.com
 Accept: application/viewmodel+json
 ```
-The server (such as PuppeteerJs or Starcounter) will then return a new view model
+The server (such as PuppeteerJs or Starcounter) will then return a new view model. The view model has a unique address in the ```Location`` header.
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/json
+Location: /_vms/aW3dAD472hAF12Q
 
 {"Emails":[{Title:"Hi there"},{Title:"Hi again"}]}
 ```
