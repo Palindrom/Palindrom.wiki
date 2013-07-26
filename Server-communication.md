@@ -26,6 +26,7 @@ The web server responds with the web page (in the normal way)
 ```http
 HTTP/1.1 200 OK
 Content-Type: text/html
+Location: /emails
 
 <!doctype html>
 <head>
