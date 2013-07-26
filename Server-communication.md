@@ -50,21 +50,20 @@ The server (such as PuppeteerJs or Starcounter) will then return the JSON data. 
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/json
-Location: /sessions/aW3dAD472hAF12Q
-
-{"Emails":[{"Title":"Hi there"},{"Title":"Hi again"}]}
-```
-
-If the server is stateless, the response might look like this instead
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
 Location: /emails
 
 {"Emails":[{"Title":"Hi there"},{"Title":"Hi again"}]}
 ```
 
+If the server is not stateless (i.e. each user session has a unique view model), the response might look like this instead
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+Location: /sessions/aW3dAD472hAF12Q
+
+{"Emails":[{"Title":"Hi there"},{"Title":"Hi again"}]}
+```
 
 ### Morphing a page into another page
 
