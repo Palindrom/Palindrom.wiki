@@ -52,7 +52,7 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 Location: /emails
 
-{"Emails":[{"Title":"Hi there"},{"Title":"Hi again"}]}
+{"Emails":[{"Recipient":"joe@example.com","Title":"Hi there"},{"Recipient":"joe@example.com","Title":"Hi again"}]}
 ```
 
 PuppetJs will assign the object parsed from the JSON data to the ```document.model``` property in the browser.
@@ -66,7 +66,7 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 Location: /temps/aW3dAD472hAF12Q
 
-{"Emails":[{"Title":"Hi there"},{"Title":"Hi again"}]}
+{"Emails":[{"Recipient":"joe@example.com","Title":"Hi there"},{"Recipient":"joe@example.com","Title":"Hi again"}]}
 ```
 
 Note that the format of the URI or URL of the ```Location``` is not relevant for PuppetJs. The server might choose any kind of resource locator it chooses.
@@ -103,7 +103,7 @@ Location: /emails/123
  {"op":"replace","path":"/Focused","value":{
       "Title":"Hi there",
       "Content":"How are you doing?",
-      "$View":"<h2>{{Title}}</h2><p>{{Content}}</p>"}}
+      "$View":"<input value="{{Recipient}}"/><h2>{{Title}}</h2><p>{{Content}}</p>"}}
 ]
 ```
 
@@ -117,7 +117,7 @@ Location: /temps/aW3dAD472hAF12Q
  {"op":"replace","path":"/Focused","value":{
       "Title":"Hi there",
       "Content":"How are you doing?",
-      "$View":"<h2>{{Title}}</h2><p>{{Content}}</p>"}}
+      "$View":"<input value="{{Recipient}}"/><h2>{{Title}}</h2><p>{{Content}}</p>"}}
 ]
 ```
 
@@ -127,4 +127,13 @@ When the user enters a address in the browser address bar or when a page is link
 
 ### Input from the user
 
-Using modern two-way binding frameworks such as Googles MDV (Polymer) or AngularJs, interacting with the application user interface means that the view-model is updated. Updates to the view-model are propagates to the server using patches. TODO!
+Using modern two-way binding frameworks such as Googles MDV (Polymer) or AngularJs, interacting with the application user interface means that the view-model is updated. Updates to the view-model are propagated to the server using patches.
+
+```http
+PATCH /temps/aW3dAD472hAF12Q HTTP/1.1
+Content-Type: application/json-patch+json
+[
+ {"op":"replace","path":"/Focused/Recipient","value":"harry"}
+]
+
+TODO!
