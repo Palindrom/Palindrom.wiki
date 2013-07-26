@@ -64,7 +64,7 @@ If the server is not stateless (i.e. each user session has a unique view model),
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/json
-Location: /pages/aW3dAD472hAF12Q
+Location: /spas/aW3dAD472hAF12Q
 
 {"Emails":[{"Title":"Hi there"},{"Title":"Hi again"}]}
 ```
@@ -85,7 +85,7 @@ Also, when the server needs to deal with sessions, and as the referer is the loc
 
 ```http
 GET /emails/123 HTTP/1.1
-Referer: /pages/aW3dAD472hAF12Q
+Referer: /spas/aW3dAD472hAF12Q
 Accept: application/json-patch+json
 ```
 
@@ -95,6 +95,20 @@ The server (such as PuppeteerJs or Starcounter) will then prepare a patch that c
 HTTP/1.1 200 OK
 Content-Type: application/json-patch+json
 Location: /emails/123
+[
+ {"op":"replace","path":"/Focused","value":{
+      "Title":"Hi there",
+      "Content":"How are you doing?",
+      "$View":"<h2>{{Title}}</h2><p>{{Content}}</p>"}}
+]
+```
+
+or when there is a state-full session:
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json-patch+json
+Location: /spas/aW3dAD472hAF12Q
 [
  {"op":"replace","path":"/Focused","value":{
       "Title":"Hi there",
