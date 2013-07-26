@@ -13,9 +13,9 @@ On the left side of the application page we have a list of emails. On the right 
 
    Server:```HTTP/1.1 200 OK Content-Type: text/html <!doctype html><html>...</html>```
 
-   Client:```GET / HTTP/1.1 Accept: application/json```
+   Client:```POST / HTTP/1.1 Accept: application/viewmodel+json```
 
-   Server:```HTTP/1.1 200 OK Content-Type: application/json { Emails:[{Title:"Hi Alexey"},{Title:"Hi again"}] }```
+   Server:```HTTP/1.1 200 OK Content-Type: application/json { Emails:[{Title:"Hi Alexey"},{Title:"Hi again"}] } Location: /vm_/12345```
 
 2. [[The user navigates to a specific email within the session (morphing a page into another page)|the-json-patch-protocol#morphing-a-page-into-another-page]]
 3. [[The user navigates to a specific email without a session (regular navigation)|the-json-patch-protocol#regular-navigation]]
