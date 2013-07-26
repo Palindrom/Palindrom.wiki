@@ -8,13 +8,11 @@ On the left side of the application page we have a list of emails. On the right 
 ### A step-by-step walkthrough of what happens under the hood
 
 1. [[The user enters the URL in the browser (obtaining a new view model)|the-json-patch-protocol#obtaining-a-new-view-model]]
-####Client request:
 ```http
 GET / HTTP/1.1
 Host: www.mysampleapp.com
 Accept: text/html
 ```
-###Server response:
 ```http
 HTTP/1.1 200 OK
 Content-Type: text/html
