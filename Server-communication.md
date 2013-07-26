@@ -59,7 +59,7 @@ Location: /emails
 
 PuppetJs will assign the object parsed from the JSON data to the ```document.model``` property in the browser.
 
-If the server works with implicit sessions (i.e. the session is created when receiving an idempotent HTTP GET), the server can move the JSON data object to a session unique location and return the location in the HTTP ```Location``` header. In such a case, the above response might instead look like this:
+Http is a state-less protocol, however, some server create implicit sessions when receiving an idempotent HTTP GET). PuppetJs will respect the ```Location``` header returned from the server in response to the GET request. In this way, the server can move the JSON data object to a session unique location. As PuppetJs views the resource according as a REST resource, this will allow the server to work with sessions without PuppetJs having to violate REST principles. PuppetJs simple does not know that the resource is bound to a session. The sin is totally up to the server. In such a case, the above response might instead look like this:
 
 ```http
 HTTP/1.1 200 OK
@@ -69,7 +69,7 @@ Location: /temps/aW3dAD472hAF12Q
 {"Emails":[{"Title":"Hi there"},{"Title":"Hi again"}]}
 ```
 
-What is the URI or URL of the ```Location``` is not relevant for PuppetJs. The server might choose any kind of resource locator it chooses. PuppetJs will blindly use the location to interact with the model provided by the server. 
+What is the URI or URL of the ```Location``` is not relevant for PuppetJs. The server might choose any kind of resource locator it chooses.
 
 ### Morphing a page into another page
 
