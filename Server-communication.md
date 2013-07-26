@@ -70,14 +70,17 @@ Let's assume that the user wants to navigate to a certain email. The URL for tha
 
 ```http
 GET /emails/123 HTTP/1.1
+Referer: /emails
 Accept: application/json-patch+json
+
 ```
 
 or if the server is not stateless:
 
 ```http
-PATCH /sessions/aW3dAD472hAF12Q HTTP/1.1
-[{"op":"replace","path":"/$uri","value":"/emails/123"}]
+GET /emails/123 HTTP/1.1
+Referer: /sessions/aW3dAD472hAF12Q
+Accept: application/json-patch+json
 ```
 
 The server (such as PuppeteerJs or Starcounter) will then prepare a patch that can be used to update the view model and insert any partial HTML into the DOM.
@@ -85,8 +88,8 @@ The server (such as PuppeteerJs or Starcounter) will then prepare a patch that c
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/json-patch+json
+Location: /emails/123
 [
- {"op":"replace","/$uri":"/emails/123"},
  {"op":"replace","path":"/Focused","value":{
       "Title":"Hi there",
       "Content":"How are you doing?",
