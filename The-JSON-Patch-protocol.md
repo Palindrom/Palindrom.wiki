@@ -67,7 +67,12 @@ The server (such as PuppeteerJs or Starcounter) will then prepare a patch that c
 HTTP/1.1 200 OK
 Content-Type: application/json-patch+json
 
-[{"op":"replace","path":"/Focused","value":"{"Title":"Hi there","Content":"How are you doing?","View":"<h2>{{Title}}</h2><p>{{Content}}</p>"]
+[{"op":"replace","path":"/Focused","value":{
+      "Title":"Hi there",
+      "Content":"How are you doing?",
+      "View":"<h2>{{Title}}</h2><p>{{Content}}</p>
+   }
+ }]
 ```
 
 ### Regular navigation
