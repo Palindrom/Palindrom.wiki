@@ -83,7 +83,7 @@ Referer: /emails
 Accept: application/json-patch+json
 ```
 
-The use of the referee header might at first be puzzling. It is needed as the patch is the delta between the current page and the page you are navigating to. I.e. it is not enough to know the page you are going to, it is also important to know where you are navigating from.
+The use of the referer header might at first be puzzling. It is needed as the patch is the delta between the current page and the page you are navigating to. I.e. it is not enough to know the page you are going to, it is also important to know where you are navigating from.
 
 And as PuppetJs does respect the ```Location``` header, the server wanting tab unique sessions can simply do so by placing the data (view model) on a unique location. As the referer is the location of representation retrieved in the previous GET, the referer will look as follows:
 
