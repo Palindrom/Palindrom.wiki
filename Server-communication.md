@@ -106,7 +106,7 @@ Location: /emails/123
 ]
 ```
 
-The same response for when the resource is unique to a server session (again, PuppetJs does interfere with these kinds of session "sins", so don't blame us):
+The same response for when the resource is unique to a server session:
 
 ```http
 HTTP/1.1 200 OK
