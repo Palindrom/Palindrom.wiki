@@ -28,8 +28,12 @@ HTTP/1.1 200 OK
 Content-Type: text/html
 
 <!doctype html>
-<head>...</head>
-<body>...</body>
+<head>
+   <script src="platform.js"></script>
+   <script src="puppet.js"></script>
+</head>
+<ul>
+</ul>
 ```
 
 PuppetJs will then make a request for the view model. The default URI is the same as for the web page. The accept header should be set to ```application/viewmodel+json```
