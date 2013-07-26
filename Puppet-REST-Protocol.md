@@ -22,7 +22,7 @@ Host: www.mysampleapp.com
 Accept: text/html
 ```
 
-The web server responds in the normal way:
+The web server responds with the web page (in the normal way)
 ```http
 HTTP/1.1 200 OK
 Content-Type: text/html
@@ -36,21 +36,21 @@ Content-Type: text/html
 </ul>
 ```
 
-PuppetJs will then make a request for the view model. Each view model is unique to each instance of the SPA application (each session). This request is made automatically.
+PuppetJs will then make a request for the view model. This request is made automatically.
 
 ```http
 GET /emails HTTP/1.1
 Host: www.mysampleapp.com
-Accept: application/viewmodel+json
+Accept: application/json
 
 ```
 
-The server (such as PuppeteerJs or Starcounter) will then return a new view model. The view model has a unique address in the ```Location``` header. The view model is assigned to the ```document.model``` property in the browser.
+The server (such as PuppeteerJs or Starcounter) will then return the view model. Upon responding with the JSON representation of the view model, the view model will move to the URI provided in the ```Location``` header. PuppetJs will assign the view model to the ```document.model``` property in the browser.
 
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/json
-Location: /sessions/aW3dAD472hAF12Q
+Location: /vm_/aW3dAD472hAF12Q
 
 {"Emails":[{"Title":"Hi there"},{"Title":"Hi again"}]}
 ```
@@ -60,7 +60,7 @@ Location: /sessions/aW3dAD472hAF12Q
 Let's assume that the user wants to navigate to a certain email. The URL for that email is /emails/123 and it is perfectly fine to visit that email in the normal way. However, when we navigate to a new page, we receive a new DOM. All animations are halted, all Javascript state is lost and the navigation will potentially be slow. In a SPA application, we wish to retain all state and just dynamically morph the changes into the current page. Using PuppetJs, this is done by asking for a JSON-Patch array. The array contains only the changes we need to apply to morph the current page to the new page. When this is done, PuppetJs will simply use the HTML5 history API to update the URL in the browser address bar to reflect the new page. In this way we have two options to visit the new page. One is the normal (slow) way and the other is the "patch" way. In our email example, the traffic would look like this:
 
 ```http
-PATCH /sessions/aW3dAD472hAF12Q
+PATCH /vm_/aW3dAD472hAF12Q
 Host: www.mysampleapp.com
 Content-Type: application/json-patch+json
 
