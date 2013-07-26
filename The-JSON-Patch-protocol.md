@@ -12,10 +12,12 @@ On the left side of the application page we have a list of emails. On the right 
 ```http
 GET / HTTP/1.1
 Host: www.mysampleapp.com
+Accept: text/html
 ```
 ###Server response:
 ```http
 200 OK
+Content-Type: text/html
 
 <!doctype html>
 <head>...</head>
