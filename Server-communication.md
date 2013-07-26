@@ -98,7 +98,7 @@ The server (such as PuppeteerJs or Starcounter) will then prepare a patch that c
 HTTP/1.1 200 OK
 Content-Type: application/json-patch+json
 Location: /emails/123
-[v
+[
  {"op":"replace","path":"/Focused","value":{
       "Title":"Hi there",
       "Content":"How are you doing?",
