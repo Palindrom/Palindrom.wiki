@@ -7,10 +7,8 @@ On the left side of the application page we have a list of emails. On the right 
 
 ### A step-by-step walkthrough of what happens under the hood
 
-1. [[The user enters the URL in the browser (obtaining a new view model)|the-json-patch-protocol#obtaining-a-new-view-model]] ```GET / HTTP/1.1 Accept: text/html```
-```HTTP/1.1 200 OK Content-Type: text/html <!doctype html><html>...</html>```
-```GET / HTTP/1.1 Accept: application/json```
-```HTTP/1.1 200 OK Content-Type: application/json { Emails:[{Title:"Hi Alexey"},{Title:"Hi again"}] }```
+1. [[The user enters the URL in the browser (obtaining a new view model)|the-json-patch-protocol#obtaining-a-new-view-model]]
+Client: ```GET / HTTP/1.1 Accept: text/html``` Server:```HTTP/1.1 200 OK Content-Type: text/html <!doctype html><html>...</html>``` Client:```GET / HTTP/1.1 Accept: application/json``` Server:```HTTP/1.1 200 OK Content-Type: application/json { Emails:[{Title:"Hi Alexey"},{Title:"Hi again"}] }```
 
 2. [[The user navigates to a specific email within the session (morphing a page into another page)|the-json-patch-protocol#morphing-a-page-into-another-page]]
 3. [[The user navigates to a specific email without a session (regular navigation)|the-json-patch-protocol#regular-navigation]]
