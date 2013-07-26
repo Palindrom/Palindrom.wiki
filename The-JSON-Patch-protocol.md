@@ -44,7 +44,8 @@ Host: www.mysampleapp.com
 
 {"$url":"/emails"}
 ```
-The server (such as PuppeteerJs or Starcounter) will then return a new view model. The view model has a unique address in the ```Location`` header. The view model is assigned to the ```document.model``` property in the browser.
+
+The server (such as PuppeteerJs or Starcounter) will then return a new view model. The view model has a unique address in the ```Location``` header. The view model is assigned to the ```document.model``` property in the browser.
 
 ```http
 HTTP/1.1 200 OK
