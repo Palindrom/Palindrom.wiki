@@ -1,4 +1,4 @@
-PuppeteerJs communication is based on HTTP REST and JSON-patch ([RFC 6902](http://tools.ietf.org/html/rfc6902)) to provide delta updates to morph a page into another page.
+PuppeteerJs communication is based on REST principles, HTTP and JSON-patch ([RFC 6902](http://tools.ietf.org/html/rfc6902)) to provide delta updates to morph a page into another page and to allow view model interaction between browser and server.
 
 ## An example application
 Let's assume that we have an email program such as Googles GMail. This application brings the both the benefits of SPA applications (speed and state) and regular hypertext application (back, forth buttons, bookmarks, etc.).
