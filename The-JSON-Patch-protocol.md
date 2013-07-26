@@ -7,14 +7,14 @@ On the left side of the application page we have a list of emails. On the right 
 
 ### A step-by-step walkthrough of what happens under the hood
 
-1. [[The user enters the URL in the browser (obtaining a new view model)|The-JSON-Patch-protocol#Starting a session]]
-2. [[The user navigates to a specific email within the session (morphing a page)|The-JSON-Patch-protocol#Morphing a page)]]
-3. [[The user navigates to a specific email without a session (regular navigation)|The-JSON-Patch-protocol#Regular Navigation]]
+1. [[The user enters the URL in the browser (obtaining-a-new-view-model)|The-JSON-Patch-protocol#Starting a session]]
+2. [[The user navigates to a specific email within the session (morphing-a-page)|The-JSON-Patch-protocol#Morphing a page)]]
+3. [[The user navigates to a specific email without a session (regular-navigation)|The-JSON-Patch-protocol#Regular Navigation]]
 
-## Obtaining a new view model
+### Obtaining a new view model
 
 When a page is visited without a pending session, PuppetJs will ask the server for a new session. By default it will use the same URL as for the web page itself but instead of asking for HTML (i.e. Accept header set to text/html) it will ask for JSON (Accept header set to application/json). The server will then respond with a the new JSON view model on the server. The location of the new view model on the server is in the ```Location``` header of the server response.
 
-## Regular navigation
+### Regular navigation
 
 When the user enters a address in the browser address bar or when a page is linked from the web the browser always creates a new instance (a new context) for Javascript and the DOM document. This means that all state is lost. In this case, the entire page is retrieved. However, if the session cookie is kept, the same session is used.
