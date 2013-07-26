@@ -64,7 +64,7 @@ If the server works with unique page sessions, the JSON data object will be move
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/json
-Location: /spas/aW3dAD472hAF12Q
+Location: /pups/aW3dAD472hAF12Q
 
 {"Emails":[{"Title":"Hi there"},{"Title":"Hi again"}]}
 ```
@@ -87,7 +87,7 @@ Also, when the server needs to deal with sessions, and as the referer is the loc
 
 ```http
 GET /emails/123 HTTP/1.1
-Referer: /spas/aW3dAD472hAF12Q
+Referer: /pups/aW3dAD472hAF12Q
 Accept: application/json-patch+json
 ```
 
@@ -97,7 +97,7 @@ The server (such as PuppeteerJs or Starcounter) will then prepare a patch that c
 HTTP/1.1 200 OK
 Content-Type: application/json-patch+json
 Location: /emails/123
-[
+[v
  {"op":"replace","path":"/Focused","value":{
       "Title":"Hi there",
       "Content":"How are you doing?",
@@ -110,7 +110,7 @@ or when there is a state-full session:
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/json-patch+json
-Location: /spas/aW3dAD472hAF12Q
+Location: /pups/aW3dAD472hAF12Q
 [
  {"op":"replace","path":"/Focused","value":{
       "Title":"Hi there",
