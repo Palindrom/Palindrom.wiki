@@ -44,7 +44,7 @@ Accept: application/json
 
 ```
 
-The server (such as PuppeteerJs or Starcounter) will then return the JSON data. If the server works with unique user sessions, the JSON data object will be moved to a session unique location. The location of the JSON data (for future interaction) will be in the ```Location``` header. PuppetJs will assign the object parsed from the JSON data to the ```document.model``` property in the browser.
+The server (such as PuppeteerJs or Starcounter) will then return the JSON data pertaining to the URI. If the server works with unique page sessions, the JSON data object will be moved to a session unique location. The location will be in the HTTP ```Location``` header.
 
 ```http
 HTTP/1.1 200 OK
@@ -53,6 +53,8 @@ Location: /emails
 
 {"Emails":[{"Title":"Hi there"},{"Title":"Hi again"}]}
 ```
+
+PuppetJs will assign the object parsed from the JSON data to the ```document.model``` property in the browser.
 
 If the server is not stateless (i.e. each user session has a unique view model), the response might look like this instead
 
