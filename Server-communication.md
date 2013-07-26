@@ -59,7 +59,7 @@ Location: /emails
 
 PuppetJs will assign the object parsed from the JSON data to the ```document.model``` property in the browser.
 
-If the server works with unique page sessions, the JSON data object will be moved to a session unique location. The location will be in the HTTP ```Location``` header. In such a case, the above response might instead look like this:
+If the server works with implicit session (i.e. the session is created when receiving an idempotent HTTP GET), the JSON data object will be moved to a session unique location. The location will be in the HTTP ```Location``` header. In such a case, the above response might instead look like this:
 
 ```http
 HTTP/1.1 200 OK
@@ -70,6 +70,12 @@ Location: /temps/aW3dAD472hAF12Q
 ```
 
 What is the URI or URL of the ```Location``` is not relevant for PuppetJs. The server might choose any kind of resource locator it chooses. PuppetJs will blindly use the location to interact with the model provided by the server. PuppetJs will treat the session or unique view-model as a REST resource.
+
+If, instead, the server works with explicit sessions that are not created automatically on the browser GET, the developer should make an explicit call to the server to create the JSON data object (a.k.a. view model) and set the location using the ```Puppet.BindModel( location )``` method:
+
+```js
+Puppet.BindModel( "http://www.mysampleapp.com/sessions/12345" );
+```
 
 ### Morphing a page into another page
 
