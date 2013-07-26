@@ -37,6 +37,8 @@ Content-Type: text/html
 ```
 
 PuppetJs will then make a request for the view model. Each view model is unique to each instance of the SPA application (each session). This request is made automatically.
+
+```http
 POST /sessions HTTP/1.1
 Host: www.mysampleapp.com
 
