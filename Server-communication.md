@@ -1,14 +1,11 @@
 PuppeteerJs communication is based on HTTP REST and JSON-patch ([RFC 6902](http://tools.ietf.org/html/rfc6902)) to provide delta updates to morph a page into another page.
 
-### State-less HTTP and state-full HTTP
-HTTP is a state-less protocol. However, sessions are commonly used in some form for many web based applications. PuppetJs supports both pure state-less operations as well as state-full sessions.
-
-### An example application
+## An example application
 Let's assume that we have an email program such as Googles GMail. This application brings the both the benefits of SPA applications (speed and state) and regular hypertext application (back, forth buttons, bookmarks, etc.).
 
 On the left side of the application page we have a list of emails. On the right side, we have the currently focused email. The URL in the browser points to a specific email. When we move the focused item in the list, the URL changes and the subpage of the email is updated. This means that each email acts as a linkable web page that can fully make use of bookmarks and the back and forward browser buttons. At the same time, the web page is not reloaded when the user moves between emails. Everything is fast and the state of the email list is retained as that part of the DOM is not updated.
 
-### A step-by-step walkthrough of what happens under the hood
+## A step-by-step walkthrough of what happens under the hood
 
 1. [[The user enters the URL in the browser (making a fresh request)|server-communication#making-a-fresh-request]]
 2. [[The user navigates to a specific email within the session (morphing a page into another page)|server-communication#morphing-a-page-into-another-page]]
@@ -87,7 +84,7 @@ Accept: application/json-patch+json
 
 The use of the referee header might at first be puzzling. It is needed as the patch is the delta between the current page and the page you are navigating to. I.e. it is not enough to know the page you are going to, it is also important to know where you are navigating from.
 
-Also, when the server needs to deal with sessions, and as the referer is the location of the JSON object retrieved in the previous GET, the referer will satisfy the servers need to track the session.
+And as PuppetJs does respect the ```Location``` header, the server wanting tab unique sessions can simply do so by placing the data (view model) on a unique location. As the referer is the location of representation retrieved in the previous GET, the referer will look as follows:
 
 ```http
 GET /emails/123 HTTP/1.1
