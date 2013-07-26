@@ -7,9 +7,7 @@ On the left side of the application page we have a list of emails. On the right 
 
 ### A step-by-step walkthrough of what happens under the hood
 
-1. [[The user enters the URL in the browser (obtaining a new view model)|the-json-patch-protocol#obtaining-a-new-view-model]]
-
-```GET / HTTP/1.1 Accept: text/html```
+1. [[The user enters the URL in the browser (obtaining a new view model)|the-json-patch-protocol#obtaining-a-new-view-model]] ```GET / HTTP/1.1 Accept: text/html```
 ```HTTP/1.1 200 OK Content-Type: text/html <!doctype html><html>...</html>```
 ```GET / HTTP/1.1 Accept: application/json```
 ```HTTP/1.1 200 OK Content-Type: application/json { Emails:[{Title:"Hi Alexey"},{Title:"Hi again"}] }```
