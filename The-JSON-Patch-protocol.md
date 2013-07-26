@@ -8,6 +8,19 @@ On the left side of the application page we have a list of emails. On the right 
 ### A step-by-step walkthrough of what happens under the hood
 
 1. [[The user enters the URL in the browser (obtaining a new view model)|the-json-patch-protocol#obtaining-a-new-view-model]]
+
+```GET / HTTP/1.1 Accept: text/html```
+```HTTP/1.1 200 OK Content-Type: text/html <!doctype html><html>...</html>```
+```GET / HTTP/1.1 Accept: application/json```
+```HTTP/1.1 200 OK Content-Type: application/json { Emails:[{Title:"Hi Alexey"},{Title:"Hi again"}] }```
+
+2. [[The user navigates to a specific email within the session (morphing a page into another page)|the-json-patch-protocol#morphing-a-page-into-another-page]]
+3. [[The user navigates to a specific email without a session (regular navigation)|the-json-patch-protocol#regular-navigation]]
+
+### Obtaining a new view model
+
+When a page is visited without a pending session, PuppetJs will ask the server for a new session. By default it will use the same URL as for the web page itself but instead of asking for HTML (i.e. Accept header set to text/html) it will ask for JSON (Accept header set to application/json). The server will then respond with a the new JSON view model on the server. The location of the new view model on the server is in the ```Location``` header of the server response.
+
 ```http
 GET / HTTP/1.1
 Host: www.mysampleapp.com
@@ -22,12 +35,6 @@ Content-Type: text/html
 <body>...</body>
 ```
 
-2. [[The user navigates to a specific email within the session (morphing a page into another page)|the-json-patch-protocol#morphing-a-page-into-another-page]]
-3. [[The user navigates to a specific email without a session (regular navigation)|the-json-patch-protocol#regular-navigation]]
-
-### Obtaining a new view model
-
-When a page is visited without a pending session, PuppetJs will ask the server for a new session. By default it will use the same URL as for the web page itself but instead of asking for HTML (i.e. Accept header set to text/html) it will ask for JSON (Accept header set to application/json). The server will then respond with a the new JSON view model on the server. The location of the new view model on the server is in the ```Location``` header of the server response.
 
 ### Morphing a page into another page
 
