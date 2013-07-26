@@ -10,8 +10,7 @@ On the left side of the application page we have a list of emails. On the right 
 1. [[The user enters the URL in the browser (making a fresh request)|server-communication#making-a-fresh-request]]
 2. [[The user navigates to a specific email (morphing a page into another page)|server-communication#morphing-a-page-into-another-page]]
 3. [[The user navigates to a specific email using a fresh request (regular navigation)|server-communication#regular-navigation]]
-4. [[The user creates a new email (TODO)|server-communication#todo]]
-5. [[The user enters a recipient for the new email (Input from the user)|server-communication#input-from-the-user]]
+4. [[The user enters a new recipient for the focused email (Input from the user)|server-communication#input-from-the-user]]
  
 ### Making a fresh request
 
