@@ -7,7 +7,7 @@ On the left side of the application page we have a list of emails. On the right 
 
 ### A step-by-step walkthrough of what happens under the hood
 
-1. [[The user enters the URL in the browser (obtaining a new view model)|The-JSON-Patch-protocol#obtaining-a-new-view-model]]
+1. [[The user enters the URL in the browser (obtaining a new view model)|#obtaining-a-new-view-model]]
 2. [[The user navigates to a specific email within the session (morphing a page into another page)|The-JSON-Patch-protocol#morphing-a-page-into-another-page)]]
 3. [[The user navigates to a specific email without a session (regular navigation)|The-JSON-Patch-protocol#regular-Navigation]]
 
