@@ -69,6 +69,8 @@ Location: /temps/aW3dAD472hAF12Q
 {"Emails":[{"Title":"Hi there"},{"Title":"Hi again"}]}
 ```
 
+What is the URI or URL of the ```Location``` is not relevant for PuppetJs. The server might choose any kind of resource locator it chooses. PuppetJs will blindly use the location to interact with the model provided by the server. PuppetJs will treat the session or unique view-model as a REST resource.
+
 ### Morphing a page into another page
 
 Let's assume that the user wants to navigate to a certain email. The URL for that email is /emails/123 and it is perfectly fine to visit that email in the normal way. However, this would mean that the browser will create a new DOM, reset all animations and create a new Javascript instance (i.e. context). For applications this behaviour is often unwanted as it is potentially slow and as application often have state that needs to be preserved (cursor positions, widgets etc.). In a SPA application, we can instead dynamically morph the changes into the current page.
