@@ -17,7 +17,7 @@ When a page is visited without a pending session, PuppetJs will ask the server f
 
 First the browser does its regular GET for the requested web page
 ```http
-GET /email-program HTTP/1.1
+GET /emails HTTP/1.1
 Host: www.mysampleapp.com
 Accept: text/html
 ```
@@ -38,7 +38,7 @@ Content-Type: text/html
 
 PuppetJs will then make a request for the view model. The default URI is the same as for the web page. The accept header should be set to ```application/viewmodel+json```
 ```http
-POST /email-program HTTP/1.1
+POST /emails HTTP/1.1
 Host: www.mysampleapp.com
 Accept: application/viewmodel+json
 ```
@@ -48,12 +48,25 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 Location: /_vms/aW3dAD472hAF12Q
 
-{"Emails":[{Title:"Hi there"},{Title:"Hi again"}]}
+{"Emails":[{"Title":"Hi there"},{"Title":"Hi again"}]}
 ```
 
 ### Morphing a page into another page
 
-Lorem ipsum
+Let's assume that the user wants to navigate to a certain email. The URL for that email is /emails/123 and it is perfectly fine to visit that email in the normal way. However, when we navigate to a new page, we receive a new DOM. All animations are halted, all Javascript state is lost and the navigation will potentially be slow. In a SPA application, we wish to retain all state and just dynamically morph the changes into the current page. Using PuppetJs, this is done by asking for a JSON-Patch array. The array contains only the changes we need to apply to morph the current page to the new page. When this is done, PuppetJs will simply use the HTML5 history API to update the URL in the browser address bar to reflect the new page. In this way we have two options to visit the new page. One is the normal (slow) way and the other is the "patch" way. In our email example, the traffic would look like this:
+
+ ```http
+GET /emails/123 HTTP/1.1
+Host: www.mysampleapp.com
+Accept: application/json-patch+json
+```
+The server (such as PuppeteerJs or Starcounter) will then prepare a patch that can be used to update the view model and insert any partial HTML into the DOM.
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json-patch+json
+
+[{"op":"replace","path":"/Focused","value":"{"Title":"Hi there","Content":"How are you doing?",View:"<h2>{{Title}}</h2><p>{{Content}}</p>]
+```
 
 ### Regular navigation
 
