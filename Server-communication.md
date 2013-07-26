@@ -77,10 +77,11 @@ Let's assume that the user wants to navigate to a certain email. The URL for tha
 GET /emails/123 HTTP/1.1
 Referer: /emails
 Accept: application/json-patch+json
-
 ```
 
-or if the server is not stateless:
+The use of the referee header might at first be puzzling. It is needed as the patch is the delta between the current page and the page you are navigating to. I.e. it is not enough to know the page you are going to, it is also important to know where you are navigating from.
+
+Also, when the server needs to deal with sessions, and as the referer is the location of the JSON object retrieved in the previous GET, the referer will satisfy the servers need to track the session.
 
 ```http
 GET /emails/123 HTTP/1.1
