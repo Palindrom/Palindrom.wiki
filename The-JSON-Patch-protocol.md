@@ -70,7 +70,7 @@ Content-Type: application/json-patch+json
 [{"op":"replace","path":"/Focused","value":{
       "Title":"Hi there",
       "Content":"How are you doing?",
-      "View":"<h2>{{Title}}</h2><p>{{Content}}</p>
+      "$View":"<h2>{{Title}}</h2><p>{{Content}}</p>
    }
  }]
 ```
