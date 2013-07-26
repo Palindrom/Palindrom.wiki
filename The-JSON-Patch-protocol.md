@@ -36,11 +36,12 @@ Content-Type: text/html
 </ul>
 ```
 
-PuppetJs will then make a request for the view model. The default URI is the same as for the web page. The accept header should be set to ```application/viewmodel+json```
+PuppetJs will then make a request for the view model.
 ```http
-POST /emails HTTP/1.1
+POST /_vms HTTP/1.1
 Host: www.mysampleapp.com
-Accept: application/viewmodel+json
+
+{"$url":"/emails"}
 ```
 The server (such as PuppeteerJs or Starcounter) will then return a new view model. The view model has a unique address in the ```Location`` header.
 ```http
