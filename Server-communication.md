@@ -127,4 +127,4 @@ When the user enters a address in the browser address bar or when a page is link
 
 ### Input from the user
 
-Using modern two-way binding frameworks such as Googles MDV or AngularJs, interacting with the application user interface means that the view-model is updated. Updates to the view-model are propagates to the server using patches. TODO!
+Using modern two-way binding frameworks such as Googles MDV (Polymer) or AngularJs, interacting with the application user interface means that the view-model is updated. Updates to the view-model are propagates to the server using patches. TODO!
