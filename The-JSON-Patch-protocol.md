@@ -36,7 +36,7 @@ Content-Type: text/html
 </ul>
 ```
 
-PuppetJs will then make a request for the view model.
+PuppetJs will then make a request for the view model. Each view model is unique to each instance of the SPA application (each session). This request is made automatically and as soon as the JSON object is returned from the server, it is assigned to ```document.model``` in the browser.
 ```http
 POST /sessions HTTP/1.1
 Host: www.mysampleapp.com
