@@ -39,10 +39,10 @@ Content-Type: text/html
 PuppetJs will then make a request for the view model. Each view model is unique to each instance of the SPA application (each session). This request is made automatically.
 
 ```http
-POST /sessions HTTP/1.1
+GET /emails HTTP/1.1
 Host: www.mysampleapp.com
+Accept: application/viewmodel+json
 
-{"$url":"/emails"}
 ```
 
 The server (such as PuppeteerJs or Starcounter) will then return a new view model. The view model has a unique address in the ```Location``` header. The view model is assigned to the ```document.model``` property in the browser.
