@@ -8,8 +8,8 @@ On the left side of the application page we have a list of emails. On the right 
 ## A step-by-step walkthrough of what happens under the hood
 
 1. [[The user enters the URL in the browser (making a fresh request)|server-communication#making-a-fresh-request]]
-2. [[The user navigates to a specific email within the session (morphing a page into another page)|server-communication#morphing-a-page-into-another-page]]
-3. [[The user navigates to a specific email using the browser address bar or a bookmark (regular navigation)|server-communication#regular-navigation]]
+2. [[The user navigates to a specific email (morphing a page into another page)|server-communication#morphing-a-page-into-another-page]]
+3. [[The user navigates to a specific email using a fresh request (regular navigation)|server-communication#regular-navigation]]
 
 ### Making a fresh request
 
