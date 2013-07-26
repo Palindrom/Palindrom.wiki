@@ -70,8 +70,14 @@ Let's assume that the user wants to navigate to a certain email. The URL for tha
 
 ```http
 GET /emails/123 HTTP/1.1
-Session: /sessions/aW3dAD472hAF12Q
 Accept: application/json-patch+json
+```
+
+If the server uses state-full sessions, you should instead send a PATCH request to morph the page into another page. 
+
+```http
+PATCH /sessions/aW3dAD472hAF12Q HTTP/1.1
+[{"op":"replace","path":"/$uri","value":"/emails/123"}]
 ```
 
 The server (such as PuppeteerJs or Starcounter) will then prepare a patch that can be used to update the view model and insert any partial HTML into the DOM.
