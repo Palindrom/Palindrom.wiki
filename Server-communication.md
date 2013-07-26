@@ -58,7 +58,7 @@ PuppetJs will assign the object parsed from the JSON data to the ```document.mod
 
 #### PuppetJs and state-full sessions
 
-PuppetJs does not have to know about sessions. Http is a state-less protocol. However, some server create implicit sessions when receiving an idempotent HTTP GET. By respecting the ```Location``` header in the response, this is not a problem for PuppetJs. In this way, the server can move the JSON data object to a session unique location. As PuppetJs views the resource according as a REST resource, this will allow the server to work with sessions. And this can leave PuppetJs agnostic to any sessions and allow PuppetJs to operate within the boundaries of REST principles. PuppetJs simply does not need to know that the resource (the view model) is bound to a particular session. As you will see, the same logic will apply as far as PuppetJs is concerned. In such a case, the above response might instead look like this:
+PuppetJs does not have to know about sessions. Http is a state-less protocol. However, some server create implicit sessions when receiving a browser GET request. By respecting the ```Location``` header in the response, this is not a problem for PuppetJs. The server can move the requested resource to a session unique location. This leaves PuppetJs agnostic to any use of sessions and allows PuppetJs to operate within the boundaries of REST principles. PuppetJs simply does not need to know that the resource (the view model) is bound to a particular session. The location is the concern of the server. As you will see, the same logic will apply as far as PuppetJs is concerned. In such a case, the above response might instead look like this:
 
 ```http
 HTTP/1.1 200 OK
@@ -68,7 +68,7 @@ Location: /temps/aW3dAD472hAF12Q
 {"Emails":[{"Title":"Hi there"},{"Title":"Hi again"}]}
 ```
 
-What is the URI or URL of the ```Location``` is not relevant for PuppetJs. The server might choose any kind of resource locator it chooses.
+Note that the format of the URI or URL of the ```Location``` is not relevant for PuppetJs. The server might choose any kind of resource locator it chooses.
 
 ### Morphing a page into another page
 
