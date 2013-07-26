@@ -60,7 +60,9 @@ GET /emails/123 HTTP/1.1
 Host: www.mysampleapp.com
 Accept: application/json-patch+json
 ```
+
 The server (such as PuppeteerJs or Starcounter) will then prepare a patch that can be used to update the view model and insert any partial HTML into the DOM.
+
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/json-patch+json
