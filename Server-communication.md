@@ -64,7 +64,7 @@ If the server is not stateless (i.e. each user session has a unique view model),
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/json
-Location: /sessions/aW3dAD472hAF12Q
+Location: /pages/aW3dAD472hAF12Q
 
 {"Emails":[{"Title":"Hi there"},{"Title":"Hi again"}]}
 ```
@@ -85,7 +85,7 @@ Also, when the server needs to deal with sessions, and as the referer is the loc
 
 ```http
 GET /emails/123 HTTP/1.1
-Referer: /sessions/aW3dAD472hAF12Q
+Referer: /pages/aW3dAD472hAF12Q
 Accept: application/json-patch+json
 ```
 
