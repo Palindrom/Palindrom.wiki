@@ -10,7 +10,9 @@ On the left side of the application page we have a list of emails. On the right 
 1. [[The user enters the URL in the browser (making a fresh request)|server-communication#making-a-fresh-request]]
 2. [[The user navigates to a specific email (morphing a page into another page)|server-communication#morphing-a-page-into-another-page]]
 3. [[The user navigates to a specific email using a fresh request (regular navigation)|server-communication#regular-navigation]]
-
+4. [[The user creates a new email (TODO)|server-communication#todo]]
+5. [[The user enters a recipient for the new email (Input from the user)|server-communication#input-from-the-user]]
+ 
 ### Making a fresh request
 
 When navigating to a page the normal way (using the address bar, following a regular hyperlink or navigating to a bookmark) the browser will always make a fresh HTTP GET request and create a new DOM and initialise a new Javascript instance (i.e. a new context where all user variables are gone). 
@@ -122,4 +124,8 @@ Location: /temps/aW3dAD472hAF12Q
 
 ### Regular navigation
 
-When the user enters a address in the browser address bar or when a page is linked from the web the browser always creates a new instance (a new context) for Javascript and the DOM document. This means that all state is lost. In this case, the entire page is retrieved. However, if the session cookie is kept, the same session is used.
+When the user enters a address in the browser address bar or when a page is linked from the web the browser always creates a new instance (a new context) for Javascript and the DOM document. This means that all state is lost. In this case, the entire page is retrieved. However, if the session cookie is kept, the same session is used. TODO!
+
+### Input from the user
+
+Using modern two-way binding frameworks such as Googles MDV or AngularJs, interacting with the application user interface means that the view-model is updated. Updates to the view-model are propagates to the server using patches. TODO!
