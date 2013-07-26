@@ -10,4 +10,4 @@ On the left side of the application page we have a list of emails. On the right 
 1. The user enters the URL in the browser
 2. The user navigates to a specific email within the session
 3. The user navigates to a specific email without a session
-[[The-JSON-Patch-protocol#a-step-by-step-walkthrough-of-what-happens-under-the-hood|The user navigates to a specific email without a session]]
+[[The user navigates to a specific email without a session|The-JSON-Patch-protocol#Navigation without a session]]
