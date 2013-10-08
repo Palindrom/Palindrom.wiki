@@ -1,4 +1,3 @@
-
 If you have used MVC or MVVM frameworks in database application, it can be worth noting that Starcounter does things a little differently.
 
 ## Physical tiers
