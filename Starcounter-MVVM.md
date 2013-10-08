@@ -25,10 +25,10 @@ Because view-models are shared between the client and server, view rendering is 
 
 * [Building-bleeding-edge-web-applications](https://github.com/Starcounter/Starcounter/wiki/Building-bleeding-edge-web-applications)
 * [Server side view models](https://github.com/Starcounter/Starcounter/wiki/server-side-view-models)
-* [Creating a browser page]](https://github.com/Starcounter/Starcounter/wiki/creating-a-browser-page)
-* [Handling user input]](https://github.com/Starcounter/Starcounter/wiki/handling-user-input)
-* [Creating nested pages]](https://github.com/Starcounter/Starcounter/wiki/creating-nested-pages)
-* [Introducing SPA and Puppeteer]](https://github.com/Starcounter/Starcounter/wiki/introducing-spa-and-puppeteer)
+* [Creating a browser page](https://github.com/Starcounter/Starcounter/wiki/creating-a-browser-page)
+* [Handling user input](https://github.com/Starcounter/Starcounter/wiki/handling-user-input)
+* [Creating nested pages](https://github.com/Starcounter/Starcounter/wiki/creating-nested-pages)
+* [Introducing SPA and Puppeteer](https://github.com/Starcounter/Starcounter/wiki/introducing-spa-and-puppeteer)
 * [A simple GMail clone](https://github.com/Starcounter/Starcounter/wiki/a-simple-gmail-clone)
 
 
