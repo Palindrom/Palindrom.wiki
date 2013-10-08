@@ -21,11 +21,16 @@ Unlike most database systems, the view-model is mirrored between the client and 
 Because view-models are shared between the client and server, view rendering is performed on the client. In this way, you get better performance and as the number of users grow, so does the number of CPUs that renders the user interfaces. Also, it makes it easier to provide offline functionality as view-models can easily be created as client-only view models if need be.
 
 
-## More on view models
+## Read more
 
-View-model binding is a popular way to create user interfaces on clients such as browsers, desktops and mobile devices. 
+* [Building-bleeding-edge-web-applications](https://github.com/Starcounter/Starcounter/wiki/Building-bleeding-edge-web-applications)
+* [Server side view models](https://github.com/Starcounter/Starcounter/wiki/server-side-view-models)
+* [Creating a browser page]](https://github.com/Starcounter/Starcounter/wiki/creating-a-browser-page)
+* [Handling user input]](https://github.com/Starcounter/Starcounter/wiki/handling-user-input)
+* [Creating nested pages]](https://github.com/Starcounter/Starcounter/wiki/creating-nested-pages)
+* [Introducing SPA and Puppeteer]](https://github.com/Starcounter/Starcounter/wiki/introducing-spa-and-puppeteer)
+* [A simple GMail clone](https://github.com/Starcounter/Starcounter/wiki/a-simple-gmail-clone)
 
-View-models are data trees that drive user interfaces. When the view-model changes, the UI changes and when the user interacts with the UI, the model changes. In the simplest cases, this is often referred to as data based templating. I.e. you have some JSON data and you inject HTML into the DOM based on that data.
 
 
 ### Javascript frameworks
@@ -205,5 +210,4 @@ Content-Type: application/json-patch+json
 ### Hack proof
 
 This all means that the logic is automatically safe as the client no longer has any control over you application. If a malicious user manipulates the client code, you run no risk of him overriding the boundaries of your application. The application is defined on the server and the client merely controls the widgets used and the visual appearance of you application. This pattern create safe applications where client code manipulation is not a security concern.
-
 
