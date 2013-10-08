@@ -1,4 +1,4 @@
-# How does MVC in Starcounter work
+# Starcounter Puppets and Puppeteers
 
 If you have used MVC or MVVM frameworks in database application, it can be worth noting that Starcounter does things a little differently.
 
@@ -22,15 +22,15 @@ Unlike most database systems, the view-model is mirrored between the client and 
 
 Because view-models are shared between the client and server, view rendering is performed on the client. In this way, you get better performance and as the number of users grow, so does the number of CPUs that renders the user interfaces. Also, it makes it easier to provide offline functionality as view-models can easily be created as client-only view models if need be.
 
-# What are Starcounter view models?
+## What are Starcounter view models?
 
 Starcounter view models are JSON-Trees defined by the server. JSON-Trees is implemented to handle server side or client side object trees. Although JSON is merely a text based notation format for object trees, the JSON-Tree implementation is a dynamic runtime tree that allows you to add, remove and change objects. It supports the six data types of JSON (object, array, boolean, number, string and null). It typically have to uses. The first is to create and receive JSON messages as you would typically do in a REST style service or client. The other is to represent live view models that can be bound to a user interface (client) or a controller (server). The second use case is the main motivation to why JSON-Tree was built as JSON-Tree plays well with dynamic models and allows you to use the JSON-Patch standard (RFCXXXX) to send updates between nodes to keep the trees in sync. I.e. the view-model can be shared by a client view (using AngularJs, Polymer, etc.) and a server controller (Starcounter).
 
-## Schema-less or schema-full
+### Schema-less or schema-full
 
 JSON-Trees allow dynamic (expando-like) creation of JSON trees, just as you normally would do it in Javascript. In addition, JSON-Trees allow you to specify schemas. This can be done in two ways. One way to create a schema is to use the JSON-Tree API. Another more innovative way is to provide an example JSON file with a sample instance of a tree. This method is referred to as JSON-by-example and provides you with an intuitive way to view you schema and share it between nodes (clients and servers).
 
-## Data binding
+### Data binding
 
 In addition to allowing the developer to create object trees and assign properties one-by-one, JSON-Tree also support binding data using a special ```Data``` property. In this way, you can assign database results to populate a JSON-Tree. The data binding is bi-directional  (two-way) such that changes to the data object is reflected in the JSON-Tree and the changes to the JSON-Tree is propagated to the data object.
 
