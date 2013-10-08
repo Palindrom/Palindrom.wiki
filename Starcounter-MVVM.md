@@ -20,6 +20,10 @@ Unlike most database systems, the view-model is mirrored between the client and 
 
 Because view-models are shared between the client and server, view rendering is performed on the client. In this way, you get better performance and as the number of users grow, so does the number of CPUs that renders the user interfaces. Also, it makes it easier to provide offline functionality as view-models can easily be created as client-only view models if need be.
 
+## External frameworks
+
+Starcounter Puppeteer attempts to add as few new components as possible. The view-models are based on the standard JSON specification (www.json.org) while the communication between client and server is based on the JSON-Patch standard (RFCXXXX). The binding of the view-model to the view is based on existing JSON templating solutions such as AngularJs, Polymer and the web components standard (W3C template etc). In addition to these standard components, Starcounter has created an open source   protocol for single-page applications (SPAs) to allow fast and responsive web application that does not reload entire pages while navigating between pages. This framework is called PuppeteerJs (www.puppeteerjs.org) and is optional. It allows search engines, bookmarks and browsers to treat your application as a standard web application and at the same time it allows for fast morphing of a single page while you navigate between links (just as in GMail). This allows the best of both worlds of web pages and interactive GUIs. Fast, responsive and interactive while still hyperlinked and indexable.
+
 ### Puppets make your application simple to program
 
 You create simple business objects using simple C# classes. You create view-models using simple JSON-by-example trees. You create your user interface using declarative markup such as declarative HTML using web components or AngularJs. All-in-all your application becomes a declarative (functional) apparatus that keeps glue-code to a minimum. For example, in the following program, the developer does not need to provide code to keep the view updated or to send data back and forth between the client and the server.
