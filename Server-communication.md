@@ -131,6 +131,7 @@ Content-Type: application/json-patch+json
 The server responds with a patch that acknowledges the proposed request:
 
 ```http
+HTTP/1.1 200 OK
 Content-Type: application/json-patch+json
 
 [
@@ -141,6 +142,7 @@ Content-Type: application/json-patch+json
 The server can also reject the proposed change by reverting the value at path to the previous state:
 
 ```http
+HTTP/1.1 200 OK
 Content-Type: application/json-patch+json
 
 [
