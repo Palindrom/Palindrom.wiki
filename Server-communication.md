@@ -1,7 +1,7 @@
 PuppeteerJs communication is based on REST principles, HTTP and JSON-patch ([RFC 6902](http://tools.ietf.org/html/rfc6902)) to provide delta updates to morph a page into another page and to allow view model interaction between browser and server.
 
 ## An example application
-Let's assume that we have an email program such as Googles GMail. This application brings the both the benefits of SPA applications (speed and state) and regular hypertext application (back, forth buttons, bookmarks, etc.).
+Let's assume that we have an email program such as Googles GMail. This application brings the both the benefits of SPA applications (speed and state) and regular hypertext application (back, forward buttons, bookmarks, etc.).
 
 On the left side of the application page we have a list of emails. On the right side, we have the currently focused email. The URL in the browser points to a specific email. When we move the focused item in the list, the URL changes and the subpage of the email is updated. This means that each email acts as a linkable web page that can fully make use of bookmarks and the back and forward browser buttons. At the same time, the web page is not reloaded when the user moves between emails. Everything is fast and the state of the email list is retained as that part of the DOM is not updated.
 
@@ -14,7 +14,7 @@ On the left side of the application page we have a list of emails. On the right 
  
 ### Making a fresh request
 
-When navigating to a page the normal way (using the address bar, following a regular hyperlink or navigating to a bookmark) the browser will always make a fresh HTTP GET request and create a new DOM and initialise a new Javascript instance (i.e. a new context where all user variables are gone). 
+When navigating to a page the normal way (using the address bar, following a regular hyperlink or navigating to a bookmark) the browser will always make a fresh HTTP GET request and create a new DOM and initialise a new Javascript object instance (i.e. a new context where all user variables are gone). 
 
 First the browser does its regular GET for the requested web page
 ```http
@@ -42,7 +42,6 @@ While the page is being loaded, PuppetJs will ask the server for the JSON data p
 ```http
 GET /emails HTTP/1.1
 Accept: application/json
-
 ```
 
 The server (such as PuppeteerJs or Starcounter) will then return the JSON data pertaining to the URI.
@@ -64,10 +63,12 @@ PuppetJs does not know about sessions and does not have to know about sessions. 
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/json
-Location: /temps/aW3dAD472hAF12Q
+Set-Cookie: Location=%2F__default%2FFDCBA8246CA836DD20000000; path=/
 
 {"Emails":[{"Recipient":"joe@example.com","Title":"Hi there"},{"Recipient":"joe@example.com","Title":"Hi again"}]}
 ```
+
+:bulb: PuppetJs understands location path provided as `Location` cookie (which a web browser can read from the `text/html` request), `X-Location` header (which a web browser can read from a XHR request) or `Location` header (which a generic HTTP client can read, but not a web browser because of security constraints).
 
 Note that the format of the URI or URL of the ```Location``` is not relevant for PuppetJs. The server might choose any kind of resource locator it chooses.
 
@@ -79,9 +80,11 @@ In PuppetJs, this is done by asking for a JSON-Patch array. The array contains o
 
 ```http
 GET /emails/123 HTTP/1.1
-Referer: /emails
+X-Referer: /emails
 Accept: application/json-patch+json
 ```
+
+:bulb: PuppetJS sends location path provided as `X-Referer` header, because the web browser does not allowy to specify the value of the `Referer` header for XHR.
 
 The use of the referer header might at first be puzzling. It is needed as the patch is the delta between the current page and the page you are navigating to. I.e. it is not enough to know the page you are going to, it is also important to know where you are navigating from.
 
@@ -89,7 +92,7 @@ And as PuppetJs does respect the ```Location``` header, the server wanting tab u
 
 ```http
 GET /emails/123 HTTP/1.1
-Referer: /temps/aW3dAD472hAF12Q
+X-Referer: /temps/aW3dAD472hAF12Q
 Accept: application/json-patch+json
 ```
 
@@ -98,21 +101,7 @@ The server (such as PuppeteerJs or Starcounter) will then prepare a patch that c
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/json-patch+json
-Location: /emails/123
-[
- {"op":"replace","path":"/Focused","value":{
-      "Title":"Hi there",
-      "Content":"How are you doing?",
-      "$View":"<input value="{{Recipient}}"/><h2>{{Title}}</h2><p>{{Content}}</p>"}}
-]
-```
 
-The same response for when the resource is unique to a server session:
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json-patch+json
-Location: /temps/aW3dAD472hAF12Q
 [
  {"op":"replace","path":"/Focused","value":{
       "Title":"Hi there",
@@ -131,9 +120,32 @@ Using modern two-way binding frameworks such as Googles MDV (Polymer) or Angular
 
 ```http
 PATCH /temps/aW3dAD472hAF12Q HTTP/1.1
+Accept: application/json-patch+json
 Content-Type: application/json-patch+json
+
 [
  {"op":"replace","path":"/Focused/Recipient","value":"harry"}
 ]
+```
+
+The server responds with a patch that acknowledges the proposed request:
+
+```http
+Content-Type: application/json-patch+json
+
+[
+ {"op":"replace","path":"/Focused/Recipient","value":"harry"}
+]
+```
+
+The server can also reject the proposed change by reverting the value at path to the previous state:
+
+```http
+Content-Type: application/json-patch+json
+
+[
+ {"op":"replace","path":"/Focused/Recipient","value":""}
+]
+```
 
 TODO!
