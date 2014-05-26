@@ -175,6 +175,7 @@ Location: /temps/aW3dAD472hAF12Q
 
 The above JSON view model specifies 2 event handlers that can be triggered from the client to the server using a HTTP request:
 
+```http
 PATCH /temps/aW3dAD472hAF12Q HTTP/1.1
 Accept: application/json-patch+json
 Content-Type: application/json-patch+json
@@ -182,20 +183,24 @@ Content-Type: application/json-patch+json
 [
  {"op":"replace","path":"/Focused/Send","value":null}
 ]
+```
 
-What we are essentially doing here, is changing the value of `Send` property from `null` to `null`. Such request does not carry any information in the value field. It is the property path that is used by the server to point to the event handler, which will send the composed email message and respond with the cleared form:
+What we are essentially doing here, is change the value of `Send` property from `null` to `null`. Such request does not carry any actual information other than the property path itself. It is the path that is used by the server to invoke the event handler, which will send the composed email message and reset the form fields:
 
+```http
 HTTP/1.1 200 OK
 Content-Type: application/json-patch+json
 
 [
- {"op":"remove","path":"/Focused/Recepient/0"},
- {"op":"replace","path":"/Focused/Subject","value":""},
- {"op":"replace","path":"/Focused/Content","value":""}
- {"op":"add","path":"/Emails/2","value":{
-  "Recepient": {"Name": "Harry", "Email": "harry@example.com"},
-  "Subject": "Hello",
-  "Content": "Is it me you are looking for?"
-}}]
+  {"op":"add","path":"/Emails/2","value":{
+    "Recepient": {"Name": "Harry", "Email": "harry@example.com"},
+    "Subject": "Hello",
+    "Content": "Is it me you are looking for?"
+  }},
+  {"op":"remove","path":"/Focused/Recepient/0"},
+  {"op":"replace","path":"/Focused/Subject","value":""},
+  {"op":"replace","path":"/Focused/Content","value":""}
+]
+```
 
 TODO!
