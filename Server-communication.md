@@ -11,6 +11,7 @@ On the left side of the application page we have a list of emails. On the right 
 2. [[The user navigates to a specific email (morphing a page into another page)|server-communication#morphing-a-page-into-another-page]]
 3. [[The user navigates to a specific email using a fresh request (regular navigation)|server-communication#regular-navigation]]
 4. [[The user enters a new recipient for the focused email (input from the user)|server-communication#input-from-the-user]]
+4. [[The user sends the email (trigger server events)|server-communication#trigger-server-events]]
  
 ### Making a fresh request
 
@@ -124,7 +125,7 @@ Accept: application/json-patch+json
 Content-Type: application/json-patch+json
 
 [
- {"op":"replace","path":"/Focused/Recipient","value":"harry"}
+ {"op":"replace","path":"/Focused/Recipient/0/Name","value":"arthur"}
 ]
 ```
 
@@ -135,7 +136,8 @@ HTTP/1.1 200 OK
 Content-Type: application/json-patch+json
 
 [
- {"op":"replace","path":"/Focused/Recipient","value":"harry"}
+ {"op":"replace","path":"/Focused/Recipient/0/Name","value":"Arthur Dent"},
+ {"op":"replace","path":"/Focused/Recipient/0/Email","value":"a.dent@example.com"}
 ]
 ```
 
@@ -146,13 +148,13 @@ HTTP/1.1 200 OK
 Content-Type: application/json-patch+json
 
 [
- {"op":"replace","path":"/Focused/Recipient","value":""}
+ {"op":"replace","path":"/Focused/Recipient/0/Name","value":""}
 ]
 ```
 
-### Triggering events on the server
+### Trigger server events
 
-Sometimes you need to trigger an action on the server. Puppeteer uses JSON `null` value as the trigger in that case.
+Sometimes you need to invoke an action on the server. Puppeteer uses JSON `null` value as the trigger in that case.
 
 Consider the below JSON to represent a view model of a "Compose new mail" page:
 
@@ -163,8 +165,8 @@ Location: /temps/aW3dAD472hAF12Q
 
 {"Focused": {
   "Recepient": {
-    "Name": "Harry",
-    "Email": "harry@example.com"
+    "Name": "Arthur Dent",
+    "Email": "a.dent@example.com"
   },
   "Subject": "Hello",
   "Content": "Is it me you are looking for?",
@@ -193,7 +195,7 @@ Content-Type: application/json-patch+json
 
 [
   {"op":"add","path":"/Emails/2","value":{
-    "Recepient": {"Name": "Harry", "Email": "harry@example.com"},
+    "Recepient": {"Name": "Arthur Dent", "Email": "a.dent@example.com"},
     "Subject": "Hello",
     "Content": "Is it me you are looking for?"
   }},
