@@ -11,11 +11,11 @@ To improve mutual view-model consistency, we introduce optional features:
 
 ## Sequence Versioning
 
-PuppetJS uses JSON Patch (RFC 6902) to reduce traffic, simplify applications flow, and improve UX. We need to assure that patch operations are applied by both peers (client and server) in the same order when they were generated, without freezing the UI or disallowing server push.
+PuppetJS uses JSON Patch ([RFC 6902](https://tools.ietf.org/html/rfc6902)) to reduce traffic, simplify applications flow, and improve UX. We need to assure that patch operations are applied by both peers (client and server) in the same order when they were generated, without freezing the UI or disallowing server push.
 
 Versioning solves two problems:
 
-1. Enables sequence queueing to ensure that sequences of operations are applied in order of generating, not in the order of receiving.
+1. Enables sequence queuing to ensure that sequences of operations are applied in order of generating, not in the order of receiving.
 2. Supports Operational Transformation, by reducing the number of transformations needed.
 
 Since both parties uses separate copies of conceptually same JSON document, both need to track the local and the remote version number in the view-model:
@@ -36,33 +36,40 @@ Where:
 
 To enable bi-directionally asynchronous communication, both numbers must be sent at the beginning of every sequence of operations.  
 
-The first operation in the sequence is `test`, which value is the **sender's last acknowledged remote version**. The entire sequence can **only** be applied by the recipient if:
+ * The first operation in the sequence is `test`, which value is the **sender's last acknowledged remote version**.
 
-* the value is not larger that the current **recipient's local version**
-* the value is not smaller than the previous **sender's last acknowledged remote version**. Based on this assumption, the recipient can delete the earlier versions from memory.
+ * The second operation in the sequence is `replace`, which value is sender's local version, consecutive to the previously sent ("bumped").
 
-The second operation in the sequence is `replace`, which value is sender's local version, consecutive to the previously sent ("bumped").
-
-A response is not always assumed for a request, so versioning applies **not only** for regular HTTP client-server communication, but also WebSockets, server push, server-to-server, etc.
-
-  > In regular synchronous case (without OT) values other than current should also be rejected, as attempting to change an outdated document. With [JSON Patch Operational Transformation](#json-patch-operational-transformation) enabled, lower version numbers will not be immediately rejected, but applied after :sparkles: transformation.
 
 ### Applying a Versioned Sequence
 
-Each peer updates **its** (acknowledged) **remote version** if, and only if other peer send valid `replace` operation (again, change is done according to common JSON Patch rules).
+ 1. As of JSON Patch spec, the entire sequence can **only** be applied if `test` value matches **recipient local version**
 
-Each peer should not bump **its local version** as the immediate result of  applying the remote sequence, because that would trigger a need to communicate that change to the remote peer, resulting in an infinite loop. The local version should be bumped only whenever something which was not in the sequence of operations changes in the local document.
+  * if it is higher, it should result in error as incorrect input or hacking attempt,
+  * if it is lower, it may be a result of sender acting on outdated document.
 
-   > In some cases remote peer can respond with just (`"test"` plus) version bump (`"replace"`), to manifest it acknowledged and applied the change. However, it should be limited (most probably only server could send that) to avoid endless handshaking. (It's not needed in Starcounter)
+   > In regular synchronous case lower values should also be rejected. However, as we would like to keep asynchronicity, and do not buffer changes before sending to another peer (for performance and UX reasons), we need to transform JSON-Patch before application.
+
+   :sparkles: With OT enabled lower values will not be immediately rejected, but applied only after transformation.
+
+ 2. Each peer updates **its acknowledged remote version** if, and only if other peer send valid `replace` operation (again, change is done according to common JSON Patch rules).
+
+ :warning: Each peer should not bump **its local version** as the immediate result of  applying the remote sequence, because that would trigger a need to communicate that change to the remote peer, resulting in an infinite loop. The local version should be bumped only whenever something which was not in the sequence of operations changes in the local document.
+
+A response is not always assumed for a request, so versioning applies **not only** for regular HTTP client-server communication, but also WebSockets, server push, server-to-server, etc.
+
+  > In some cases remote peer can respond with just (`"test"` plus) version bump (`"replace"`), to manifest it acknowledged and applied the change. However, it should be limited (most probably only server could send that) to avoid endless handshaking. (It's not needed in Starcounter)
 
 
 ## Sequence Queueing
 
-Sequence queueing solves the problem of sequences of operations delivered in wrong order.
+Sequence queuing solves the problem of sequences of operations delivered in wrong order.
 
-A sequence of operations can be applied only if it contains a `"replace"` operation to **remote version** number which is exactly greater by 1 than the last known **remote version** number.
+A sequence of operations can be applied only if it contains a `"replace"` operation to **sender's local version** number which is exactly greater by 1 than the last known **recipient's remote version** number.
 
-If the remote version number is greater by more than 1 (a "version gap"), the sequence is queued until a version greater exactly by 1 arrives and all consecutive sequences are applied.
+> :grey_question: In future it may by cleaner and also rely on JSON Patch, as there might be added `{op:"test",path:"sender's_local", value: n-1}` right before `{op:"replace",path:"sender's_local", value: n}` as [discussed here](https://github.com/Starcounter/Starcounter/issues/2244#issuecomment-62829539)
+
+If sent version number is greater by more than 1 (a "version gap"), the sequence is queued until a version greater exactly by 1 arrives and all consecutive sequences are applied.
 
 > :bulb: To ensure neutrality between the client and the server standpoint, the peers in examples on this page are called Alice and Bob. They can represent the client and the server or the other way around.
 
@@ -162,9 +169,9 @@ Bob sends response #B1:
 ]
 ```
 
-In consequence, when #A2 with `_AliceVersion: 2` arrives, Banana is already at the array index 0 and at the requested path to array index 1 is not valid anymore.
+In consequence, when #A2 with `_AliceVersion: 2` arrives, Banana is already at the array index `0` and at the requested path to array index `1` is not valid anymore.
 
-With JSON Patch Operational Transformation, Bob composes (applies) one operation with another. `A2' = A2 * B1`:
+With JSON Patch Operational Transformation, Bob's Puppet composes (applie/transform) one operation with another. `A2' = A2 * B1`:
 
 ```json
   {"op": "test", "path": "/_BobVersion", "value": 1},
@@ -175,9 +182,9 @@ With JSON Patch Operational Transformation, Bob composes (applies) one operation
 > :warning: `A * B != B * A` - order of operations matters! Same as in applying JSON Patch to JSON document, as well in applying JSON Patch to JSON Patch. See JSON Patch algebra paper for more fancy details.
 
 
-### Example 2 - cancelled transformation
+### Example 2 - cancelled operation object
 
-Sometimes it may happen that transformation cannot be done.
+Sometimes it may happen that transformation cannot be done, so gently, and some operation objects would be removed from sequence of operations (JSON Patch).
 
 A common scenario for that case is when the client requests a change to an object already removed or replaced on the server.
 
