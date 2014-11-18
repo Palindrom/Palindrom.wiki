@@ -188,9 +188,11 @@ In consequence, when #A2 with `_AliceVersion: 2` arrives, Banana is already at t
 With JSON Patch Operational Transformation, Bob's Puppet composes (applies/transforms) one operation with another. `A2' = A2 * B1`:
 
 ```json
+[
   {"op": "test", "path": "/_BobVersion", "value": 1},
   {"op": "replace", "path": "/_AliceVersion", "value": 2},
   {"op": "replace", "path": "/Items/0/Remove$", "value": true}
+]
 ```
 
 > :warning: `A * B != B * A` - order of operations matters! Same as in applying JSON Patch to JSON document, as well in applying JSON Patch to JSON Patch. See JSON Patch algebra paper for more fancy details.
@@ -280,7 +282,7 @@ var puppet = new Puppet(remoteUrl, callback, obj,
 ```
 or via [`<puppet-js>`](https://github.com/PuppetJs/puppet-js) Custom Element
 ```html
-<puppet-js versions="['browserVersion',`serverVersion`]"/>
+<puppet-js versions="['browserVersion','serverVersion']"/>
 ```
 First one is local, second one is remote for given Puppet instance.
 
@@ -291,7 +293,7 @@ var puppet = new Puppet(remoteUrl, callback, obj,
                         ["browserVersion","serverVersion"], true);
 ```
 ```html
-<puppet-js versions="['browserVersion',`serverVersion`]" useOT/>
+<puppet-js versions="['browserVersion','serverVersion']" useOT/>
 ```
 
 ## Known implementations
