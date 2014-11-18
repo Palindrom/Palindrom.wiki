@@ -20,17 +20,23 @@ Versioning solves two problems:
 
 Since both parties uses separate copies of conceptually same JSON document, both need to track the local and the remote version number in the view-model:
 
+
+> :bulb: To ensure neutrality between the client and the server standpoint, the peers in examples on this page are called Alice and Bob. They can represent the client and the server or the other way around.
+
+
 ```
 {
-  "_ServerVersion": 0,
-  "_ClientVersion$": 0,
+  "_BobVersion": 0,
+  "_AliceVersion": 0,
   /* ... */
 }
 ```
 
 Where:
- - `_ServerVersion` is the **local version** for the server and the **remote version** for the client
- - `_ClientVersion$` is the **local version** for the client and the **remote version** for the server
+ - `_AliceVersion` is the **local version** for Alice (the client) and the **remote version** for Bob
+ - `_BobVersion` is the **local version** for Bob (the server) and the **remote version** for Alice
+
+ :star2: Version names are customizable in PuppetJs, and may differ among server-side implementations, see [Usage](#usage) for details.
 
 ### Structure of a Versioned Sequence
 
@@ -39,6 +45,16 @@ To enable bi-directionally asynchronous communication, both numbers must be sent
  * The first operation in the sequence is `test`, which value is the **sender's last acknowledged remote version**.
 
  * The second operation in the sequence is `replace`, which value is sender's local version, consecutive to the previously sent ("bumped").
+
+Example: 
+```javascript
+[
+  {"op": "test", "path": "/_BobVersion", "value": 0},
+  {"op": "replace", "path": "/_AliceVersion", "value": 1},
+  //...
+  {"op": "replace", "path": "/some/where", "value": "something"}
+]
+```
 
 
 ### Applying a Versioned Sequence
@@ -70,8 +86,6 @@ A sequence of operations can be applied only if it contains a `"replace"` operat
 > :grey_question: In future it may by cleaner and also rely on JSON Patch, as there might be added `{op:"test",path:"sender's_local", value: n-1}` right before `{op:"replace",path:"sender's_local", value: n}` as [discussed here](https://github.com/Starcounter/Starcounter/issues/2244#issuecomment-62829539)
 
 If sent version number is greater by more than 1 (a "version gap"), the sequence is queued until a version greater exactly by 1 arrives and all consecutive sequences are applied.
-
-> :bulb: To ensure neutrality between the client and the server standpoint, the peers in examples on this page are called Alice and Bob. They can represent the client and the server or the other way around.
 
 
 ### Example
@@ -254,3 +268,26 @@ This means that by default the cancelled operations are handled "silently".
 To provide optional feedback on cancelled operations, the implementation of Inclusion Transformation has a feature of counting cancelled operations in a sequence. For each sequence of operations, a  callback is fired (for Pupeteer, the hook for this callback is `/pupeteer-cancelled-operation`) with the number of cancelled operations a parameter. An application can use this callback to provide feedback on cancelled operations (such as playing a :sound: sound or displaying a :warning: warning).
 
 Sequences of operations are considered non-atomic, meaning that if one operation gets rejected, the other operations before and after it in the sequence can still be applied. It goes against RFC 6902 but is vital in case of a stream of independent UI events.
+
+
+## Usage
+
+To enable versioning in PuppetJS you need to provide version names in constructor:
+```javascript
+var puppet = new Puppet(remoteUrl, callback, obj, 
+                        ["browserVersion","serverVersion"]);
+```
+or via [`<puppet-js>`](https://github.com/PuppetJs/puppet-js) Custom Element
+```html
+<puppet-js versions="['browserVersion',`serverVersion`]"/>
+```
+First one is local, second one is remote for given Puppet instance.
+
+## Known implementations:
+
+ - [PuppetJS](https://github.com/PuppetJs/PuppetJs) (JavaScript) - :muscle: Naturally!
+ - [Starcounter](http://www.starcounter.com) (C#, ...)
+
+    default version names: `"_ServerVersion"` for Starcounter's local, `"_ClientVersion$"` for remote.
+
+
