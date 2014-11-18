@@ -272,6 +272,7 @@ Sequences of operations are considered non-atomic, meaning that if one operation
 
 ## Usage
 
+#### Sequence Versioning
 To enable versioning in PuppetJS you need to provide version names in constructor:
 ```javascript
 var puppet = new Puppet(remoteUrl, callback, obj, 
@@ -283,7 +284,19 @@ or via [`<puppet-js>`](https://github.com/PuppetJs/puppet-js) Custom Element
 ```
 First one is local, second one is remote for given Puppet instance.
 
-## Known implementations:
+#### Operational Transformations
+To enable OT you need versions as above, plus another optional parameter:
+```javascript
+var puppet = new Puppet(remoteUrl, callback, obj, 
+                        ["browserVersion","serverVersion"], true);
+```
+```html
+<puppet-js versions="['browserVersion',`serverVersion`]" useOT/>
+```
+
+## Known implementations
+
+To make it work you need another peer to use same protocol, here is the list of known implementations of Sequence Versioning and JSON Patch Operational Transformations:
 
  - [PuppetJS](https://github.com/PuppetJs/PuppetJs) (JavaScript) - :muscle: Naturally!
  - [Starcounter](http://www.starcounter.com) (C#, ...)
