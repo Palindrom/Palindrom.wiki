@@ -282,7 +282,7 @@ var puppet = new Puppet(remoteUrl, callback, obj,
 ```
 or via [`<puppet-js>`](https://github.com/PuppetJs/puppet-js) Custom Element
 ```html
-<puppet-js versions="['browserVersion','serverVersion']"/>
+<puppet-js versions="browserVersion serverVersion"/>
 ```
 First one is local, second one is remote for given Puppet instance.
 
@@ -293,7 +293,7 @@ var puppet = new Puppet(remoteUrl, callback, obj,
                         ["browserVersion","serverVersion"], true);
 ```
 ```html
-<puppet-js versions="['browserVersion','serverVersion']" useOT/>
+<puppet-js versions="browserVersion serverVersion" useOT/>
 ```
 
 ## Known implementations
