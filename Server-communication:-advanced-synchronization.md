@@ -171,7 +171,7 @@ Bob sends response #B1:
 
 In consequence, when #A2 with `_AliceVersion: 2` arrives, Banana is already at the array index `0` and at the requested path to array index `1` is not valid anymore.
 
-With JSON Patch Operational Transformation, Bob's Puppet composes (applie/transform) one operation with another. `A2' = A2 * B1`:
+With JSON Patch Operational Transformation, Bob's Puppet composes (applies/transforms) one operation with another. `A2' = A2 * B1`:
 
 ```json
   {"op": "test", "path": "/_BobVersion", "value": 1},
