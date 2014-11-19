@@ -252,11 +252,14 @@ Bob's response #B1, for removing Bananas:
 Then #A2 arrives to Bob.
 So Bob attempts to transform JSON Patch.
 
-Based on the premise that Bob's own version is the current source of truth for him (because it's "fresher" from his standpoint), Bob performs **Inclusion Transformation - IT(A, B)**, which transforms operation A2 against another B2 in such a way that the impact of B2 is effectively included.
+Bob performs **Inclusion Transformation - IT(A, B)**, which transforms operation A2 against another B2 in such a way that the impact of B2 is effectively included. We apply IT for (when transforming against) `remove` operations, as due to JSON Patch structure, we cannot invert such operation object, and we cannot restore nodes deleted from JSON document.
 
  > :bulb: Alternative function of Exclusion Transformation - ET(A, B) exists, in which the impact of B is effectively excluded. See the Wikipedia article on [Operational Transformation](http://en.wikipedia.org/wiki/Operational_transformation) for comparison.
 
 In our example, when Bob composes one operation with another, A2 `{"op": "replace", "path": "/Items/1/Amount$", "value": 11}` is effectively cancelled by B2 `{"op": "remove", "path": "/Items/0"}`. `A2' = A2 * B1`:
+
+> :warning: `replace` transformation is not IT, see [Example 3 - Not all operations are IT](#example-3---not-all-operations-are-it)
+
 
 ```json
 [
@@ -270,6 +273,93 @@ This means that by default the cancelled operations are handled "silently".
 To provide optional feedback on cancelled operations, the implementation of Inclusion Transformation has a feature of counting cancelled operations in a sequence. For each sequence of operations, a  callback is fired (for Pupeteer, the hook for this callback is `/pupeteer-cancelled-operation`) with the number of cancelled operations a parameter. An application can use this callback to provide feedback on cancelled operations (such as playing a :sound: sound or displaying a :warning: warning).
 
 Sequences of operations are considered non-atomic, meaning that if one operation gets rejected, the other operations before and after it in the sequence can still be applied. It goes against RFC 6902 but is vital in case of a stream of independent UI events.
+
+
+### Example 3 - Not all operations are IT
+
+Consider scenario with a input that updates view-model on key-stroke, and other peer doing changing the same field in response.
+
+
+Initial JSON view-model:
+
+```json
+{
+  "_AliceVersion": 0,
+  "_BobVersion": 0,
+  "Message$": ""
+}
+```
+
+
+Alice starts typing, \#A1:
+```json
+[
+  {"op": "test", "path": "/_BobVersion", "value": 0},
+  {"op": "replace", "path": "/_AliceVersion", "value": 1},
+  {"op": "replace", "path": "Message$", "value": "f"}
+]
+```
+then before any Bob's response, she continues, \#A2:
+```json
+[
+  {"op": "test", "path": "/_BobVersion", "value": 0},
+  {"op": "replace", "path": "/_AliceVersion", "value": 2},
+  {"op": "replace", "path": "Message$", "value": "fo"}
+]
+```
+In not well designed app, server-side may validate and change `"Message"` in response, \#B1:
+```json
+[
+  {"op": "test", "path": "/__AliceVersion", "value": 1},
+  {"op": "replace", "path": "/BobVersion", "value": 1},
+  {"op": "replace", "path": "Message$", "value": "b"}
+]
+```
+
+Then \#A2 reaches Bob, and needs to be transformed `A2' = A2 * B1`:
+```json
+[
+  {"op": "test", "path": "/_BobVersion", "value": 1},
+  {"op": "replace", "path": "/_AliceVersion", "value": 2},
+  {"op": "replace", "path": "Message$", "value": "fo"}
+]
+```
+So Bob, can respond with \#B2:
+```json
+[
+  {"op": "test", "path": "/__AliceVersion", "value": 2},
+  {"op": "replace", "path": "/BobVersion", "value": 2},
+  {"op": "replace", "path": "Message$", "value": "ba"}
+]
+```
+
+In such case we achieved [Eventual Consistency](http://en.wikipedia.org/wiki/Eventual_consistency) async JSON manipulation, even with not well designed app.
+
+Please note, that I we would use IT for this case, transformed \#A2 would look like:
+```json
+[
+  {"op": "test", "path": "/_BobVersion", "value": 1},
+  {"op": "replace", "path": "/_AliceVersion", "value": 2}
+]
+```
+Then Bob would have nothing to respond, the only thing he could do is bump his version. What is worse Alice and Bob will end up in different states.
+
+Alice:
+```json
+{
+  "_AliceVersion": 2,
+  "_BobVersion": 2,
+  "Message$": "fo"
+}
+```
+Bob:
+```json
+{
+  "_AliceVersion": 2,
+  "_BobVersion": 2,
+  "Message$": "b"
+}
+```
 
 
 ## Usage
