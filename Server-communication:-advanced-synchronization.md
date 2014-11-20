@@ -493,6 +493,6 @@ To make it work you need another peer to use same protocol, here is the list of 
  - [PuppetJS](https://github.com/PuppetJs/PuppetJs) (JavaScript) - :muscle: Naturally!
  - [Starcounter](http://www.starcounter.com) (C#, ...)
 
-    default version names: `"_ServerVersion"` for Starcounter's local, `"_ClientVersion$"` for remote.
+    default version names: `"_ver#s"` for Starcounter's local, `"_ver#c$"` for remote.
 
 
