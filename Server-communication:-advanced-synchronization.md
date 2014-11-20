@@ -161,7 +161,9 @@ Sequence queuing solves the problem of sequences of operations delivered in wron
 
 A sequence of operations can be applied only if it contains a `"replace"` operation to **sender's local version** number which is exactly greater by 1 than the last known **recipient's remote version** number.
 
-> :grey_question: In future it may by cleaner and also rely on JSON Patch, as there might be added `{op:"test",path:"sender's_local", value: n-1}` right before `{op:"replace",path:"sender's_local", value: n}` as [discussed here](https://github.com/Starcounter/Starcounter/issues/2244#issuecomment-62829539)
+> :bulb: :grey_exclamation: Some purist peers may send additional `test` operation fur such check `{op:"test",path:"sender's_local", value: n-1}` right before `{op:"replace",path:"sender's_local", value: n}`, so the need to process consecutive patches will be clearly stated in JSON-Patch itself.
+>
+> We support such sequences, however, for computing, and traffic optimization, by default, we do not use it. (see [Usage](#json-patch-purity))
 
 If sent version number is greater by more than 1 (a "version gap"), the sequence is queued until a version greater exactly by 1 arrives and all consecutive sequences are applied.
 
@@ -462,6 +464,26 @@ var puppet = new Puppet(remoteUrl, callback, obj,
 ```
 ```html
 <puppet-js versions="browserVersion serverVersion" useOT/>
+```
+
+#### JSON-Patch purity
+To support versioned sequences with additional `test` operation that stands for consecutive **senders local versions**, for example:
+```javascript
+[
+  {"op": "test", "path": "/_AliceVersion", "value": 3},
+  {"op": "test", "path": "/_BobVersion", "value": 4},
+  {"op": "replace", "path": "/_BobVersion", "value": 5},
+  // ...
+]
+```
+You need to setup flag for `Puppet` instance
+```javascript
+var puppet = new Puppet(/*...*/);
+puppet.puristMode = true;
+```
+or set attribute
+```html
+<puppet-js versions="browserVersion serverVersion" puristMode/>
 ```
 
 ## Known implementations
