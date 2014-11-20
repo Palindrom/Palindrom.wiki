@@ -72,7 +72,82 @@ Example:
 
  :warning: Each peer should not bump **its local version** as the immediate result of  applying the remote sequence, because that would trigger a need to communicate that change to the remote peer, resulting in an infinite loop. The local version should be bumped only whenever something which was not in the sequence of operations changes in the local document.
 
-A response is not always assumed for a request, so versioning applies **not only** for regular HTTP client-server communication, but also WebSockets, server push, server-to-server, etc.
+# Responding to a Versioned Sequence and bumping versions
+
+A response is not always assumed for a request, because versioning applies **not only** for regular HTTP client-server communication, but also WebSockets, server push, server-to-server, etc.
+
+A peer should bump its version only for their own changes. When applying a sequence of operations from Alice, Bob should not bump its own version number unless it triggered consequent changes. 
+
+### Example
+
+Initial JSON view-model:
+
+```json
+{
+  "_AliceVersion": 0,
+  "_BobVersion": 0,
+  "LastSaveDate": "2014-11-20 13:57:00Z",
+  "FirstName$": "",
+  "LastName$": "",
+  "Save$": false
+}
+```
+
+Alice sends request #A1:
+
+```json
+[
+  {"op": "test", "path": "/_BobVersion", "value": 0},
+  {"op": "replace", "path": "/_AliceVersion", "value": 1},
+  {"op": "replace", "path": "/FirstName$", "value": "Alice"}
+]
+```
+
+Bob acknowledges the change, but it has no consequence. The response #B1 only contains the acknowledged Alice version:
+
+```json
+[
+  {"op": "test", "path": "/_AliceVersion", "value": 1}
+]
+```
+
+Alice sends request #A2:
+
+```json
+[
+  {"op": "test", "path": "/_BobVersion", "value": 0},
+  {"op": "replace", "path": "/_AliceVersion", "value": 2},
+  {"op": "replace", "path": "/LastName$", "value": "Munro"}
+]
+```
+
+Again, Bob acknowledges the change, but it has no consequence. The response #B2 only contains the acknowledged Alice version:
+
+```json
+[
+  {"op": "test", "path": "/_AliceVersion", "value": 2}
+]
+```
+
+Alice sends request #A3 to save the changes:
+
+```json
+[
+  {"op": "test", "path": "/_BobVersion", "value": 0},
+  {"op": "replace", "path": "/_AliceVersion", "value": 3},
+  {"op": "replace", "path": "/Save$", "value": true}
+]
+```
+
+Bob not only acknowledges the change, but also saves the data and updates `_LastSaveDate`, which causes the need to bump `_BobVersion` number. The response #B3 is:
+
+```json
+[
+  {"op": "test", "path": "/_AliceVersion", "value": 3},
+  {"op": "replace", "path": "/_BobVersion", "value": 1},
+  {"op": "replace", "path": "/_LastSaveDate", "value": "2014-11-20 14:02:00Z"}
+]
+```
 
   > In some cases remote peer can respond with just (`"test"` plus) version bump (`"replace"`), to manifest it acknowledged and applied the change. However, it should be limited (most probably only server could send that) to avoid endless handshaking. (It's not needed in Starcounter)
 
