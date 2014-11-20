@@ -72,7 +72,7 @@ Example:
 
  :warning: Each peer should not bump **its local version** as the immediate result of  applying the remote sequence, because that would trigger a need to communicate that change to the remote peer, resulting in an infinite loop. The local version should be bumped only whenever something which was not in the sequence of operations changes in the local document.
 
-# Responding to a Versioned Sequence and bumping versions
+### Responding to a Versioned Sequence and bumping versions
 
 A response is not always assumed for a request, because versioning applies **not only** for regular HTTP client-server communication, but also WebSockets, server push, server-to-server, etc.
 
@@ -110,6 +110,9 @@ Bob acknowledges the change, but it has no consequence. The response #B1 only co
   {"op": "test", "path": "/_AliceVersion", "value": 1}
 ]
 ```
+
+> :bulb: Please note, that such response is optional, for example in browser-server communication, usually we do not expect browser to respond to server-push.
+> However, if a peer may respond with acknowledged changed (`replace`d) version, it will reduce the possibility and size of desynchronization, and amount of transformations needed (if applicable).
 
 Alice sends request #A2:
 
