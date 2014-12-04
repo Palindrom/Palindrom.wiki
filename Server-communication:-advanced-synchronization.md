@@ -42,15 +42,39 @@ Where:
 
 To enable bi-directionally asynchronous communication, both numbers must be sent at the beginning of every sequence of operations.  
 
- * The first operation in the sequence is `test`, which value is the **sender's last acknowledged remote version**.
+#### Theoretical (purist mode)
 
- * The second operation in the sequence is `replace`, which value is sender's local version, consecutive to the previously sent ("bumped").
+ * The first operation in the sequence is `test`, which value is the **sender's previous local version**, to make sure recipient will get requests in correct order.
+
+ * The second operation in the sequence is `replace`, which value is **sender's local version**, consecutive to previous one ("bumped").
+
+ * The third operation in the sequence is `test`, which value is the **sender's last acknowledged remote version**.
+
 
 Example: 
 ```javascript
 [
-  {"op": "test", "path": "/_BobVersion", "value": 0},
+  {"op": "test", "path": "/_AliceVersion", "value": 0},
   {"op": "replace", "path": "/_AliceVersion", "value": 1},
+  {"op": "test", "path": "/_BobVersion", "value": 0},
+  //...
+  {"op": "replace", "path": "/some/where", "value": "something"}
+]
+```
+
+#### Practical
+
+:warning: For performance benefits (computing and tragic) we will skip the first operation. Since both peers agreed on versioning tested version is implied by second "replace" operation.
+
+ * The first operation in the sequence is `replace`, which value is **sender's local version**, consecutive to previously sent ("bumped").
+
+ * The second operation in the sequence is `test`, which value is the **sender's last acknowledged remote version**.
+
+Example: 
+```javascript
+[
+  {"op": "replace", "path": "/_AliceVersion", "value": 1},
+  {"op": "test", "path": "/_BobVersion", "value": 0},
   //...
   {"op": "replace", "path": "/some/where", "value": "something"}
 ]
@@ -97,8 +121,8 @@ Alice sends request #A1:
 
 ```json
 [
-  {"op": "test", "path": "/_BobVersion", "value": 0},
   {"op": "replace", "path": "/_AliceVersion", "value": 1},
+  {"op": "test", "path": "/_BobVersion", "value": 0},
   {"op": "replace", "path": "/FirstName$", "value": "Alice"}
 ]
 ```
@@ -118,8 +142,8 @@ Alice sends request #A2:
 
 ```json
 [
-  {"op": "test", "path": "/_BobVersion", "value": 0},
   {"op": "replace", "path": "/_AliceVersion", "value": 2},
+  {"op": "test", "path": "/_BobVersion", "value": 0},
   {"op": "replace", "path": "/LastName$", "value": "Munro"}
 ]
 ```
@@ -136,8 +160,8 @@ Alice sends request #A3 to save the changes:
 
 ```json
 [
-  {"op": "test", "path": "/_BobVersion", "value": 0},
   {"op": "replace", "path": "/_AliceVersion", "value": 3},
+  {"op": "test", "path": "/_BobVersion", "value": 0},
   {"op": "replace", "path": "/Save$", "value": true}
 ]
 ```
@@ -146,8 +170,8 @@ Bob not only acknowledges the change, but also saves the data and updates `_Last
 
 ```json
 [
-  {"op": "test", "path": "/_AliceVersion", "value": 3},
   {"op": "replace", "path": "/_BobVersion", "value": 1},
+  {"op": "test", "path": "/_AliceVersion", "value": 3},
   {"op": "replace", "path": "/_LastSaveDate", "value": "2014-11-20 14:02:00Z"}
 ]
 ```
@@ -159,11 +183,11 @@ Bob not only acknowledges the change, but also saves the data and updates `_Last
 
 Sequence queuing solves the problem of sequences of operations delivered in wrong order.
 
+Since conceptual structure of Versioned JSON Patch looks as mentioned above (Theoretical (purist mode)), entire Patch sequence can be applied only if **sender's previous local version** number is equal to current **recipient's remote version** number. In another words in optimized, practical case: 
+
 A sequence of operations can be applied only if it contains a `"replace"` operation to **sender's local version** number which is exactly greater by 1 than the last known **recipient's remote version** number.
 
-> :bulb: :grey_exclamation: Some purist peers may send additional `test` operation fur such check `{op:"test",path:"sender's_local", value: n-1}` right before `{op:"replace",path:"sender's_local", value: n}`, so the need to process consecutive patches will be clearly stated in JSON-Patch itself.
->
-> We support such sequences, however, for computing, and traffic optimization, by default, we do not use it. (see [Usage](#json-patch-purity))
+> :bulb: :grey_exclamation: We support both structures, however by default we expect optimized ones, to enable theoretical one check [Usage](#json-patch-purity).
 
 If sent version number is greater by more than 1 (a "version gap"), the sequence is queued until a version greater exactly by 1 arrives and all consecutive sequences are applied.
 
@@ -184,8 +208,8 @@ Alice sends request #A1:
 
 ```json
 [
-  {"op": "test", "path": "/_BobVersion", "value": 0},
   {"op": "replace", "path": "/_AliceVersion", "value": 1},
+  {"op": "test", "path": "/_BobVersion", "value": 0},
   {"op": "replace", "path": "/Message$", "value": "Hello "}
 ]
 ```
@@ -194,8 +218,8 @@ Alice sends request #A2:
 
 ```json
 [
-  {"op": "test", "path": "/_BobVersion", "value": 0},
   {"op": "replace", "path": "/_AliceVersion", "value": 2},
+  {"op": "test", "path": "/_BobVersion", "value": 0},
   {"op": "replace", "path": "/Message$", "value": "Hello World"}
 ]
 ```
@@ -235,8 +259,8 @@ Alice sends request #A1 to remove Ananas:
 
 ```json
 [
-  {"op": "test", "path": "/_BobVersion", "value": 0},
   {"op": "replace", "path": "/_AliceVersion", "value": 1},
+  {"op": "test", "path": "/_BobVersion", "value": 0},
   {"op": "replace", "path": "/Items/0/Remove$", "value": true}
 ]
 ```
@@ -245,8 +269,8 @@ Alice sends request #A2 to remove Banana:
 
 ```json
 [
-  {"op": "test", "path": "/_BobVersion", "value": 0},
   {"op": "replace", "path": "/_AliceVersion", "value": 2},
+  {"op": "test", "path": "/_BobVersion", "value": 0},
   {"op": "replace", "path": "/Items/1/Remove$", "value": true}
 ]
 ```
@@ -257,8 +281,8 @@ Bob sends response #B1:
 
 ```json
 [
-  {"op": "test", "path": "/_AliceVersion", "value": 1},
   {"op": "replace", "path": "/_BobVersion", "value": 1},
+  {"op": "test", "path": "/_AliceVersion", "value": 1},
   {"op": "remove", "path": "/Items/0"}
 ]
 ```
@@ -269,8 +293,8 @@ With JSON Patch Operational Transformation, Bob's Puppet composes (applies/trans
 
 ```json
 [
-  {"op": "test", "path": "/_BobVersion", "value": 1},
   {"op": "replace", "path": "/_AliceVersion", "value": 2},
+  {"op": "test", "path": "/_BobVersion", "value": 1},
   {"op": "replace", "path": "/Items/0/Remove$", "value": true}
 ]
 ```
@@ -302,8 +326,8 @@ Alice sends request #A1 to remove Bananas:
 
 ```json
 [
-  {"op": "test", "path": "/_BobVersion", "value": 0},
   {"op": "replace", "path": "/_AliceVersion", "value": 1},
+  {"op": "test", "path": "/_BobVersion", "value": 0},
   {"op": "replace", "path": "/Items/0/Remove$", "value": true}
 ]
 ```
@@ -313,8 +337,8 @@ Alice sends request #A2 to add one more Banana:
 
 ```json
 [
-  {"op": "test", "path": "/_BobVersion", "value": 0},
   {"op": "replace", "path": "/_AliceVersion", "value": 2},
+  {"op": "test", "path": "/_BobVersion", "value": 0},
   {"op": "replace", "path": "/Items/1/Amount$", "value": 11}
 ]
 ```
@@ -323,8 +347,8 @@ Bob's response #B1, for removing Bananas:
 
 ```json
 [
-  {"op": "test", "path": "/_AliceVersion", "value": 1},
   {"op": "replace", "path": "/_BobVersion", "value": 1},
+  {"op": "test", "path": "/_AliceVersion", "value": 1},
   {"op": "remove", "path": "/Items/0"}
 ]
 ```
@@ -374,24 +398,24 @@ Initial JSON view-model:
 Alice starts typing, \#A1:
 ```json
 [
-  {"op": "test", "path": "/_BobVersion", "value": 0},
   {"op": "replace", "path": "/_AliceVersion", "value": 1},
+  {"op": "test", "path": "/_BobVersion", "value": 0},
   {"op": "replace", "path": "Message$", "value": "f"}
 ]
 ```
 then before any Bob's response, she continues, \#A2:
 ```json
 [
-  {"op": "test", "path": "/_BobVersion", "value": 0},
   {"op": "replace", "path": "/_AliceVersion", "value": 2},
+  {"op": "test", "path": "/_BobVersion", "value": 0},
   {"op": "replace", "path": "Message$", "value": "fo"}
 ]
 ```
 In not well designed app, server-side may validate and change `"Message"` in response, \#B1:
 ```json
 [
-  {"op": "test", "path": "/__AliceVersion", "value": 1},
   {"op": "replace", "path": "/BobVersion", "value": 1},
+  {"op": "test", "path": "/__AliceVersion", "value": 1},
   {"op": "replace", "path": "Message$", "value": "b"}
 ]
 ```
@@ -399,16 +423,16 @@ In not well designed app, server-side may validate and change `"Message"` in res
 Then \#A2 reaches Bob, and needs to be transformed `A2' = A2 * B1`:
 ```json
 [
-  {"op": "test", "path": "/_BobVersion", "value": 1},
   {"op": "replace", "path": "/_AliceVersion", "value": 2},
+  {"op": "test", "path": "/_BobVersion", "value": 1},
   {"op": "replace", "path": "Message$", "value": "fo"}
 ]
 ```
 So Bob, can respond with \#B2:
 ```json
 [
-  {"op": "test", "path": "/__AliceVersion", "value": 2},
   {"op": "replace", "path": "/BobVersion", "value": 2},
+  {"op": "test", "path": "/__AliceVersion", "value": 2},
   {"op": "replace", "path": "Message$", "value": "ba"}
 ]
 ```
@@ -418,8 +442,8 @@ In such case we achieved [Eventual Consistency](http://en.wikipedia.org/wiki/Eve
 Please note, that I we would use IT for this case, transformed \#A2 would look like:
 ```json
 [
-  {"op": "test", "path": "/_BobVersion", "value": 1},
   {"op": "replace", "path": "/_AliceVersion", "value": 2}
+  {"op": "test", "path": "/_BobVersion", "value": 1},
 ]
 ```
 Then Bob would have nothing to respond, the only thing he could do is bump his version. What is worse Alice and Bob will end up in different states.
@@ -471,8 +495,8 @@ To support versioned sequences with additional `test` operation that stands for 
 ```javascript
 [
   {"op": "test", "path": "/_AliceVersion", "value": 3},
-  {"op": "test", "path": "/_BobVersion", "value": 4},
-  {"op": "replace", "path": "/_BobVersion", "value": 5},
+  {"op": "replace", "path": "/_BobVersion", "value": 4},
+  {"op": "test", "path": "/_BobVersion", "value": 2},
   // ...
 ]
 ```
