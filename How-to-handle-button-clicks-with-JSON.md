@@ -4,7 +4,11 @@ You simply need to choose a way to represent a state of such action in your case
 
 If action may take a bit longer, and it is not suggested to trigger it continuously.
 ```html
-<button onclick="this.templateInstance.model.Saved$ = true" disabled?="{{Saved}}">Save</button>
+<button 
+  onclick="this.templateInstance.model.Saved$ = true" 
+  disabled?="{{Saved}}">
+    Save
+</button>
 ```
 then once action is available again server may change `Save$` back to `false`
 
