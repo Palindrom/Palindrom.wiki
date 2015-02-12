@@ -17,3 +17,9 @@ If it is desired to continuously repeat operation
 <button onclick="this.templateInstance.model.Apples$++">Add</button>
 ```
  > Thanks to JSON Patch OT and [Puppet JS synchronization](https://github.com/PuppetJs/PuppetJs/wiki/Server-communication:-advanced-synchronization) you can be sure that before `Apples$:= 2` reaches your server, it will  receive `Apples$:=1` first, so it can distinguish that user is adding only one more.
+
+#### Retrieving the model
+
+To simplify `this.templateInstance.model` you can use [Polyjuice/model-operations](http://github.com/Polyjuice/model-operations), adn write `<button onclick="getModel(this).Apples$++">Add</button>`.
+
+> Once Polymer's Template Binding gets stable after migration to 0.8.0, we plan to create Custom Element that will simplify such binding expressions even more.
