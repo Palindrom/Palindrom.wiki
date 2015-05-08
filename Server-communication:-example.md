@@ -54,9 +54,9 @@ Upgrade: websocket
 
 # Runtime
 
-1. Patches over WebSocket
+## 1. Patches over WebSocket
 
-2. Patches over HTTP
+## 2. Patches over HTTP
 
 Client requests
 
@@ -73,7 +73,7 @@ Server responds
 Content-Type: application/json-patch+json
 ```
 
-2. URL morphing
+## 3. URL morphing
 
 Client requests
 
