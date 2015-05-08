@@ -10,7 +10,8 @@ Table of contents:
 Client requests 
 
 ```http
-GET http://localhost:8080/
+GET / HTTP/1.1
+Host: localhost:8080
 Accept: text/html
 ```
 
@@ -24,7 +25,8 @@ Set-Cookie: Location=%2F__default%2F0E0848D61572F64710000000; path=/
 Client requests
 
 ```http
-GET http://localhost:8080/
+GET / HTTP/1.1
+Host: localhost:8080
 Accept: application/json
 X-Referer: /__default/F0E0848D61572F64710000000
 ```
@@ -39,7 +41,8 @@ X-Referer: /__default/F0E0848D61572F64710000000
 Client requests
 
 ```http
-GET ws://localhost:8080/__default/wsupgrade/0E0848D61572F64710000000
+GET /__default/wsupgrade/0E0848D61572F64710000000 HTTP/1.1
+Host: localhost:8080
 Upgrade: websocket
 ```
 
@@ -59,6 +62,7 @@ Client requests
 
 ```http
 GET /__default/0E0848D61572F64710000000
+Host: localhost:8080
 Accept: application/json-patch+json
 Content-Type: application/json-patch+json
 ```
@@ -75,6 +79,7 @@ Client requests
 
 ```http
 GET /some-other-page
+Host: localhost:8080
 X-Referer: /__default/0E0848D61572F64710000000
 Accept: application/json-patch+json
 Content-Type: application/json-patch+json
