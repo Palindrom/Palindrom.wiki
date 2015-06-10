@@ -55,7 +55,7 @@ Location: /emails
 {"Emails":[{"Recipient":"joe@example.com","Title":"Hi there"},{"Recipient":"joe@example.com","Title":"Hi again"}]}
 ```
 
-PuppetJs will assign the object parsed from the JSON data to the ```document.model``` property in the browser.
+PuppetJs will expose the object parsed from the JSON data as callback argument, allowing for usage in client-side templates and frameworks such as Polymer, AngularJS, React, Backbone, etc.
 
 #### PuppetJs and state-full sessions
 
