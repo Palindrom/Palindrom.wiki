@@ -154,7 +154,9 @@ Content-Type: application/json-patch+json
 
 ### Trigger server events
 
-Sometimes you need to invoke an action on the server. Puppeteer uses JSON `null` value as the trigger in that case.
+Sometimes you need to invoke an action on the server. This could also be reflected as any other view-model change. For example, we could use `Boolean` or `Number` to reflect such action. No avoid miss-synchronization when triggering changes without waiting for server confirmation, we provide [advanced synchronization](https://github.com/PuppetJs/PuppetJs/wiki/Server-communication:-advanced-synchronization) features, like Versioning and JSON Patch OT - those features are transparent to the data flow.
+
+#### Boolean
 
 Consider the below JSON to represent a view model of a "Compose new mail" page:
 
@@ -170,12 +172,11 @@ Location: /temps/aW3dAD472hAF12Q
   },
   "Subject": "Hello",
   "Content": "Is it me you are looking for?",
-  "Send": null,
-  "Discard": null
+  "Send": false
 }
 ```
 
-The above JSON view model specifies 2 event handlers that can be triggered from the client to the server using a HTTP request:
+The above JSON view model specifies that sending process is not running. It can be triggered from the client to the server using a HTTP request:
 
 ```http
 PATCH /temps/aW3dAD472hAF12Q HTTP/1.1
@@ -183,11 +184,10 @@ Accept: application/json-patch+json
 Content-Type: application/json-patch+json
 
 [
- {"op":"replace","path":"/Focused/Send","value":null}
+ {"op":"replace","path":"/Focused/Send","value":true}
 ]
 ```
-
-What we are essentially doing here, is change the value of `Send` property from `null` to `null`. Such request does not carry any actual information other than the property path itself. It is the path that is used by the server to invoke the event handler, which will send the composed email message and reset the form fields:
+That means that client triggered send process. Server may accept that request, and send the composed email message and reset the form fields:
 
 ```http
 HTTP/1.1 200 OK
@@ -201,8 +201,64 @@ Content-Type: application/json-patch+json
   }},
   {"op":"remove","path":"/Focused/Recepient/0"},
   {"op":"replace","path":"/Focused/Subject","value":""},
-  {"op":"replace","path":"/Focused/Content","value":""}
+  {"op":"replace","path":"/Focused/Content","value":""},
+  {"op":"replace","path":"/Focused/Send","value":false}
 ]
 ```
 
+#### Number
+
+In some cases, numbers are more applicable.
+
+Consider the below JSON to represent a view model of a "Order a drink" page:
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+Location: /temps/aW3dAD472hAF12Q
+
+{
+  "Drinks": {
+    "AppleJuice": 3,
+    "Beer": 4,
+    "NukaCola": 0
+  },
+  "BartenderSays": "",
+  "Cash": 100
+}
+```
+
+Now the client may order another beer
+
+```http
+PATCH /temps/aW3dAD472hAF12Q HTTP/1.1
+Accept: application/json-patch+json
+Content-Type: application/json-patch+json
+
+[
+ {"op":"replace","path":"/Drinks/Beer","value":4}
+]
+```
+
+That means that client triggered buy process. Server may accept that purchase
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json-patch+json
+
+[
+  {"op":"replace","path":"/Cash","value":95}
+]
+```
+Or may decide the client is too drunk for another alcoholic drink and
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json-patch+json
+
+[
+ {"op":"replace","path":"/Drinks/Beer","value":3}
+ {"op":"replace","path":"/BartenderSays","value":"Why don't you try some Nuka Cola?"}
+]
+```
 TODO!
