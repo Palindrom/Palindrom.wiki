@@ -21,3 +21,15 @@ var puppet = new PuppetJs({
     pingInterval: 0 // Do not send empty patches. This is by default
 });
 ```
+
+Example of empty patch sent by PuppetJs
+
+```json
+[{"op":"replace","path":"/_ver#c$","value":1},{"op":"test","path":"/_ver#s","value":1}]
+```
+
+Server response:
+
+```json
+[{"op":"replace","path":"/_ver#s","value":2},{"op":"test","path":"/_ver#c$","value":1}]
+```
