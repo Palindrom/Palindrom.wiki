@@ -24,6 +24,7 @@ Accept: text/html
 ```
 
 The web server responds with the web page (in the normal way)
+
 ```http
 HTTP/1.1 200 OK
 Content-Type: text/html
@@ -31,14 +32,16 @@ Location: /emails
 
 <!doctype html>
 <head>
-   <script src="platform.js"></script>
-   <script src="puppet.js"></script>
+  <script src="bower_components/puppetjs/puppet.js"></script>
 </head>
+<script>
+  var puppet = new Puppet();
+</script>
 <ul>
 </ul>
 ```
 
-While the page is being loaded, PuppetJs will ask the server for the JSON data pertaining to the web page (a.k.a. the page data or view model). By default, PuppetJs will use the same URL as for the web page itself, but instead of asking for HTML (i.e. ```Accept``` header set to ```text/html```) it will ask for JSON (```Accept``` header set to ```application/json```). This request is made automatically.
+After this small document is loaded, PuppetJs constructor will ask the server for the JSON data to the web page (a.k.a. the view model). By default, PuppetJs will use the same URL as for the web page itself, but instead of requesting HTML (i.e. ```Accept: text/html```) it will request JSON (```Accept: application/json```).
 
 ```http
 GET /emails HTTP/1.1
