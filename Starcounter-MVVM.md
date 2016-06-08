@@ -1,24 +1,4 @@
-If you have used MVC or MVVM frameworks in database application, it can be worth noting that Starcounter does things a little differently.
-
-### Physical tiers
-
-Most Starcounter applications have just two physical tiers. The client and the server.  The client is typically a browser, a PC or a smartphone or tablet.
-
-### Logical tiers
-
-There are typically three logical tiers in a Starcounter application. The domain model (business model), the view model and the view. All three tiers are quite different from what you might be used to.
-
-#### Tier 1 - The domain model
-
-In most database system, the back end tier is normally a database management system (DBMS) and the next tier is a application layer that reads and writes data to the DBMS. In Starcounter, these two tiers are merged. In Starcounter, the database image master uses RAM instead of disk. As the computer resources needed to move data to and from the database image are greater than actually executing the business logic, and because all data is already in RAM, the Starcounter application layer and the database layer is one and the same. In this way, programming becomes simplified and performance gets better.
-
-#### Tier 2 - The view model
-
-Unlike most database systems, the view-model is mirrored between the client and the server. The server is the owner of the view-model and has the single source of truth. This means that the application logic on the server can simply change the view-model locally and the view is updated accordingly. While it might sound expensive to keep a copy of each clients view on the server, all data on the server, including all the database data is already in RAM so very little new RAM needs to be allocated to keep track of what is going on. After all, more data exists in the database than is currently on screen on the clients at any given moment for most business applications.
-
-#### Tier 3 - The view
-
-Because view-models are shared between the client and server, view rendering is performed on the client. In this way, you get better performance and as the number of users grow, so does the number of CPUs that renders the user interfaces. Also, it makes it easier to provide offline functionality as view-models can easily be created as client-only view models if need be.
+[Content moved to Starcounter.io](http://starcounter.io/guides/web/server-side-view-models/)
 
 ## External frameworks
 
@@ -78,7 +58,7 @@ When rendering is done on the client, the application becomes more responsive.
 
 ### Benefit - Secure
 
-As the server own the single source of truth for the view model and controller logic, your application becomes inherently safe. If a malicious user manipulates the client code, you run no risk of him overriding the boundaries of your application. The application is defined on the server and the client merely controls the widgets used and the visual appearance of you application. This pattern create safe applications where client code manipulation is not a security concern.
+[Content moved to Starcounter.io](http://starcounter.io/guides/web/server-side-view-models/)
 
 
 ### Show me the code
