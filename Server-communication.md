@@ -32,7 +32,7 @@ Location: /emails
 
 <!doctype html>
 <head>
-  <script src="bower_components/puppetjs/puppet.js"></script>
+  <script src="lib/puppetjs/puppet.js"></script>
 </head>
 <script>
   var puppet = new Puppet();
